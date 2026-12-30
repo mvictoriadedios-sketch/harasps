@@ -224,6 +224,7 @@
   var MES = { enero: 'January', febrero: 'February', marzo: 'March', abril: 'April', mayo: 'May', junio: 'June', julio: 'July', agosto: 'August', septiembre: 'September', octubre: 'October', noviembre: 'November', diciembre: 'December' };
   function mes(s) { return MES[s.toLowerCase()] || s; }
   var RULES = [
+    [/^\(abuelo materno: (.+)\)$/, function (m) { return '(maternal grandsire: ' + m[1] + ')'; }],
     [/^por (.+)$/, function (m) { return 'by ' + m[1]; }],
     [/^Pedigree de Potrillo de (.+)$/, function (m) { return 'Pedigree of foal by ' + m[1]; }],
     [/^Pedigree de (.+)$/, function (m) { return 'Pedigree of ' + m[1]; }],
