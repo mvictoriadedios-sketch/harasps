@@ -30,7 +30,7 @@ exports.handler = async (event) => {
   const key = process.env.RESEND_API_KEY;
   if (!key) return json(500, { error: 'El formulario no está configurado todavía. Escribinos a info.harasps@gmail.com.' });
   const to = process.env.MAIL_TO || 'info.harasps@gmail.com';
-  const from = process.env.MAIL_FROM || 'Haras PS <onboarding@resend.dev>';
+  const from = process.env.MAIL_FROM || 'Haras PS <info@harasps.ar>';
 
   try {
     await sendMail(key, {
