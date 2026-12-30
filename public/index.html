@@ -397,7 +397,7 @@ body { overflow-x: clip; }
 
 /* banda cinematográfica */
 .band { position: relative; height: clamp(400px, 76vh, 760px); overflow: hidden; display: grid; align-items: center; color: #fff; background: var(--green-900); }
-.band img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; max-width: none; object-fit: cover; object-position: 50% 62%; will-change: transform; }
+.band img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; max-width: none; object-fit: cover; object-position: 50% 36%; will-change: transform; }
 .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,26,17,.82) 0%, rgba(0,26,17,.45) 55%, rgba(0,26,17,.1) 100%); }
 .band__txt { position: relative; z-index: 1; }
 .band__q { margin: 0 0 1.4rem; max-width: 15ch; font-family: var(--display); font-size: clamp(2.4rem, 6.4vw, 5.4rem); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
@@ -460,6 +460,13 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 @media (prefers-reduced-motion: reduce) { .hero__slides .hs, .hero__slides .hs.on { animation: none; transform: none; transition: none; } }
 .hero::after { background: linear-gradient(90deg, rgba(0,26,17,.7) 0%, rgba(0,26,17,.28) 55%, rgba(0,26,17,0) 80%), linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 26%, rgba(0,20,12,.1) 50%, rgba(0,26,17,.94) 100%); z-index: 2; }
 .hero__main, .hero__strip { z-index: 3; }
+.tgrid--dev { margin-top: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.tgrid--dev .tcard { background: var(--green-900); }
+.tgrid--dev .tcard__media { aspect-ratio: 16 / 9; }
+#desarrollo .num-note { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-family: var(--sans); color: var(--muted); }
+.tgrid--dev .tcard h4, .tgrid--dev .tcard h4 span { color: #fff; }
+.tgrid--dev .tcard h4 span { color: var(--sage); }
+.band__q { font-size: clamp(2.1rem, 4.6vw, 4.2rem); max-width: 11ch; }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -516,118 +523,118 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   <div class="wrap">
     <div class="camada" id="seleccion-2027">
       <div class="camada__head camada__head--big">
-        <div><p class="eyebrow">Selección</p><h2>Camada <em>2027</em></h2></div>
-        <div class="rail__side"><p>Pedigrí completo de cada potrillo. Tocá una ficha para verlo.</p>
+        <div><p class="eyebrow">Cría</p><h2>Selección <em>2027</em></h2></div>
+        <div class="rail__side"><p>Conocé los potrillos seleccionados de nuestra cría que se encuentran a la venta. Hacé click en cada uno para ver fotos, videos y ofertar.</p>
           <div class="rail__ctl"><button type="button" class="album__btn" id="rail-prev" aria-label="Potrillos anteriores">&larr;</button><button type="button" class="album__btn" id="rail-next" aria-label="Más potrillos">&rarr;</button></div></div>
       </div>
       <ul class="pgrid pgrid--rail" id="rail" tabindex="0" aria-label="Potrillos de la camada 2027">
 <li>
   <button type="button" class="pcard" data-open="d-chacal" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/chacal.jpg" width="598" height="854" alt="PS Chakal, potrillo alazán con lista blanca" loading="lazy">
-      <span class="chips"><span class="chip">Nac · 2026</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chakal</span>
       <span class="pcard__ped">Chac Fly PS × Dos Lunas Lambada</span>
-      <span class="pcard__cta">Ver fotos y pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-1" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Baronesa</span>
       <span class="pcard__ped">El Barone 111 Z × C.P. Cintra</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-3" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Harlem</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Tomasa</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-4" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Charles</span>
       <span class="pcard__ped">Chacoon Blue × Gama Lallana</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-5" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Bacardi</span>
       <span class="pcard__ped">El Barone 111 Z × La Marianita Bachelen</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-6" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Agostino</span>
       <span class="pcard__ped">Aganix du Seigneur × Las Vizcachas Cortona</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-7" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+      </span>
     <span class="pcard__txt">
       <span class="pcard__name">Nombre a definir</span>
       <span class="pcard__ped">Dominator 2000 Z × PS Cornetina</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-8" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Hannah</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Emilia</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-9" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Penny Lane</span>
       <span class="pcard__ped">Pegase van&#x27;t Ruytershof × PS Emilia</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-p27-10" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chaqueño</span>
       <span class="pcard__ped">Chacoon Blue × Corvet Quantina</span>
-      <span class="pcard__cta">Ver pedigrí</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
@@ -673,7 +680,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
           <span class="eje__img"><img src="img/cabeza.jpg" width="900" height="1350" alt="Primer plano de una yegua entre las hojas del maíz" loading="lazy"></span>
           <span class="eje__n">02</span>
           <h3>Desarrollo</h3>
-          <p>Desarrollamos caballos de todas las categorías, con un plan para cada uno.</p>
+          <p>Llevamos potrillos de nuestra cría y de otros haras a hacer su serie y su carrera, con un plan para cada uno.</p>
           <span class="eje__cta">Ver desarrollo</span>
         </a>
       </li>
@@ -682,7 +689,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
           <span class="eje__img"><img src="img/training-cover.jpg" width="900" height="1125" alt="Tomás Pazos y su caballo saltando un obstáculo de colores" loading="lazy" style="object-position:50% 40%"></span>
           <span class="eje__n">03</span>
           <h3>Training</h3>
-          <p>La experiencia en salto de primera categoría de Tomás Pazos, al servicio del caballo y del jinete. Además, clases en pista para más de 10 alumnos.</p>
+          <p>La experiencia en salto de primera categoría de Tomás Pazos, al servicio del caballo y del jinete, con caballos en training y clases en pista para más de 10 alumnos.</p>
           <span class="eje__cta">Ver training</span>
         </a>
       </li>
@@ -728,33 +735,33 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-euphoria" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy">
-      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Euphoria</span>
       <span class="pcard__ped">Ermitage Kalone × PS Chloe</span>
-      <span class="pcard__cta">Ver ficha</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-katana" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy">
-      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Katana</span>
       <span class="pcard__ped">Kannan × Las Vizcachas Cortona</span>
-      <span class="pcard__cta">Ver ficha</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
 <li>
   <button type="button" class="pcard" data-open="d-capitan" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy">
-      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Capitán</span>
       <span class="pcard__ped">Conthargos × PS Cornetina</span>
-      <span class="pcard__cta">Ver ficha y video</span>
+      <span class="pcard__cta">Ver más</span>
     </span>
   </button>
 </li>
@@ -769,9 +776,14 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
     <img class="photo split__photo" src="img/cabeza.jpg" width="900" height="1350" alt="Primer plano de una yegua de Haras PS entre las hojas del maíz" loading="lazy">
     <div>
       <p class="eyebrow">Desarrollo</p>
-      <h2>Se trabajan <em>sueltos</em> en la pista</h2>
-      <p class="lead">Los caballos se trabajan sueltos en la pista y empiezan a saltar en libertad, como PS Euphoria con un año.</p>
-      <p class="num-note">Cada caballo tiene su propio plan de desarrollo.</p>
+      <h2>Desarrollamos <em>potrillos</em> para la pista</h2>
+      <p class="lead">Llevamos potrillos, de nuestra cría y de otros haras, a hacer su serie y su carrera, con un plan para cada uno.</p>
+      <p class="num-note">Potrillos en desarrollo</p>
+      <ul class="tgrid tgrid--dev">
+        <li class="tcard"><div class="tcard__media"><img class="wm" src="img/mark.png" alt=""></div><div class="tcard__txt"><h4><span>PS</span> Emilia</h4></div></li>
+        <li class="tcard"><div class="tcard__media"><img class="wm" src="img/mark.png" alt=""></div><div class="tcard__txt"><h4>Las Vizcachas Claudius</h4></div></li>
+        <li class="tcard"><div class="tcard__media"><img class="wm" src="img/mark.png" alt=""></div><div class="tcard__txt"><h4><span>PS</span> Cumbita</h4></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -780,8 +792,8 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   <div class="wrap split split--rev">
     <div>
       <p class="eyebrow">Training</p>
-      <h2>De la pista del haras a los <em>Grandes Premios</em></h2>
-      <p class="lead">Caballos preparados para competir en salto, de la pista del haras a los Grandes Premios.</p>
+      <h2>Caballos en training y <em>clases en pista</em></h2>
+      <p class="lead">Tomás prepara caballos para competir en salto, de la pista del haras a los Grandes Premios, y da clases en pista a más de 10 alumnos: acompaña a cada jinete y a su caballo, paso a paso, con la experiencia de la alta competencia.</p>
     </div>
     <img class="photo split__photo" src="img/training-cover.jpg" width="900" height="1125" alt="Tomás Pazos y su caballo saltando un obstáculo de colores" loading="lazy" style="object-position:50% 40%">
   </div>
@@ -789,7 +801,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
     <div class="album__bar">
       <h3>En la pista</h3>
       <div class="album__ctl">
-        <span class="album__count" id="album-count" aria-live="polite">1 / 9</span>
+        <span class="album__count" id="album-count" aria-live="polite">1 / 10</span>
         <button type="button" class="album__btn" id="album-prev" aria-label="Foto anterior">&larr;</button>
         <button type="button" class="album__btn" id="album-next" aria-label="Foto siguiente">&rarr;</button>
       </div>
@@ -804,27 +816,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
         <li style="aspect-ratio:1600 / 1066"><img src="img/tr7.jpg" width="1600" height="1066" alt="Jinete y caballo castaño en el calentamiento de la pista" loading="lazy"></li>
         <li style="aspect-ratio:853 / 1280"><img src="img/tr8.jpg" width="853" height="1280" alt="Jinete entrando a la pista bajo el pórtico del Gran Premio Aniversario" loading="lazy"></li>
         <li style="aspect-ratio:960 / 641"><img src="img/tr9.jpg" width="960" height="641" alt="Caballo castaño saltando un obstáculo en un campo con árboles" loading="lazy"></li>
-    </ul>
-  </div>
-  <div class="wrap split alumnos">
-    <img class="photo split__photo" src="img/alumnos.jpg" width="1066" height="1600" alt="Una alumna a caballo recibe indicaciones de Tomás en la pista cubierta" loading="lazy" style="object-position:50% 50%">
-    <div>
-      <p class="eyebrow">Alumnos</p>
-      <h3>Clases en pista para más de 10 alumnos</h3>
-      <p class="lead">Además de preparar caballos, Tomás da clases en pista: acompaña a cada jinete y a su caballo, paso a paso, con la experiencia de la alta competencia.</p>
-    </div>
-  </div>
-  <div class="wrap tr-list">
-    <h3>Caballos en training</h3>
-    <ul class="tgrid">
-      <li class="tcard">
-        <div class="tcard__media"><img class="wm" src="img/mark.png" alt=""><span class="chips"><span class="chip">Training</span><span class="chip chip--a">Cría PS</span></span></div>
-        <div class="tcard__txt"><h4><span>PS</span> Emilia</h4><p>Cría PS</p></div>
-      </li>
-      <li class="tcard">
-        <div class="tcard__media"><img class="wm" src="img/mark.png" alt=""><span class="chips"><span class="chip">Training</span></span></div>
-        <div class="tcard__txt"><h4>Las Vizcachas Claudius</h4><p>En training</p></div>
-      </li>
+        <li style="aspect-ratio:1066 / 1600"><img src="img/alumnos.jpg" width="1066" height="1600" alt="Una alumna a caballo recibe indicaciones de Tomás en la pista cubierta" loading="lazy"></li>
     </ul>
   </div>
 </section>
@@ -853,7 +845,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <footer class="sec contact on-green" id="contacto" style="border-top:1px solid var(--line-on-green)">
   <div class="wrap">
     <p class="eyebrow">Contacto</p>
-    <h2>Hablemos de los <em>potrillos</em></h2>
+    <h2>Contacto</h2>
     <dl>
       <div><dt>Haras</dt><dd>Bragado, Buenos Aires</dd></div>
       <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/harasps/" target="_blank" rel="noopener noreferrer">@harasps</a></dd></div>
@@ -889,7 +881,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
         <div><span class="lbl">Padre</span><strong>Ermitage Kalone</strong><small>por Catoki</small></div>
         <div><span class="lbl">Madre</span><strong>PS Chloe</strong><small>por Con Air</small></div>
       </div>
-            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Euphoria%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Euphoria</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
       <p class="eyebrow">Pedigrí</p>
       <div class="ped" role="group" aria-label="Pedigrí de PS Euphoria">
 <div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
@@ -930,7 +921,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
         <div><span class="lbl">Padre</span><strong>Kannan</strong><small>por Voltaire</small></div>
         <div><span class="lbl">Madre</span><strong>Las Vizcachas Cortona</strong><small>por Conthargos</small></div>
       </div>
-            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Katana%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Katana</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
       <p class="eyebrow">Pedigrí</p>
       <div class="ped" role="group" aria-label="Pedigrí de PS Katana">
 <div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
@@ -971,7 +961,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
         <div><span class="lbl">Padre</span><strong>Conthargos</strong><small>por Converter I</small></div>
         <div><span class="lbl">Madre</span><strong>PS Cornetina</strong><small>por Cornet Obolensky</small></div>
       </div>
-            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Capit%C3%A1n%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Capitán</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
       <p class="eyebrow">Pedigrí</p>
       <div class="ped" role="group" aria-label="Pedigrí de PS Capitán">
 <div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
@@ -1532,7 +1521,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   var band = document.querySelector('.band'), bimg = band && band.querySelector('img');
   if (bimg && !rm) {
     var tick = false;
-    function par() { tick = false; var r = band.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < 0 || r.top > vh) return; var p = (r.top + r.height / 2 - vh / 2) / vh; bimg.style.transform = 'translate3d(0,' + (p * -9).toFixed(2) + '%,0)'; }
+    function par() { tick = false; var r = band.getBoundingClientRect(), vh = window.innerHeight; if (r.bottom < 0 || r.top > vh) return; var p = (r.top + r.height / 2 - vh / 2) / vh; bimg.style.transform = 'translate3d(0,' + (p * -4).toFixed(2) + '%,0)'; }
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true }); par();
   }
   /* riel de potrillos */
