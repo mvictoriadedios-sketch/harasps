@@ -479,6 +479,12 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .album__track video { display: block; height: 100%; width: 100%; object-fit: cover; background: #000; }
 </style>
 <script>document.documentElement.classList.add("js")</script>
+<style>
+.ficha__nav { position: sticky; top: 0; float: left; z-index: 2; margin: 0.75rem 0 0 0.75rem; display: flex; gap: .4rem; }
+.ficha__nav button { padding: 0.4rem 0.8rem; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-900); background: var(--sage); border: 1px solid var(--sage); cursor: pointer; }
+.ficha__nav button:hover { background: #cbd7b2; }
+@media (max-width: 520px) { .ficha__nav button { padding: 0.4rem 0.6rem; font-size: .62rem; letter-spacing: .08em; } }
+</style>
 </head>
 <body>
 
@@ -1419,6 +1425,35 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   ds.forEach(function (d, i) { d.addEventListener('click', function () { go(i); play(); }); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(t); else play(); });
   play();
+})();
+</script>
+<script>
+(function () {
+  var groups = {};
+  document.querySelectorAll('.pcard[data-open]').forEach(function (b) {
+    var ul = b.closest('ul'); if (!ul) return;
+    if (!ul.__ids) ul.__ids = [];
+    ul.__ids.push(b.getAttribute('data-open'));
+  });
+  document.querySelectorAll('ul').forEach(function (ul) { if (ul.__ids) ul.__ids.forEach(function (id) { groups[id] = ul.__ids; }); });
+  function go(d, step) {
+    var ids = groups[d.id]; if (!ids || ids.length < 2) return;
+    var n = document.getElementById(ids[(ids.indexOf(d.id) + step + ids.length) % ids.length]); if (!n) return;
+    d.close(); try { n.showModal(); } catch (e) { n.setAttribute('open', ''); }
+  }
+  document.querySelectorAll('dialog.ficha').forEach(function (d) {
+    var ids = groups[d.id]; if (!ids || ids.length < 2) return;
+    var close = d.querySelector('.ficha__close'); if (!close) return;
+    var nav = document.createElement('div'); nav.className = 'ficha__nav';
+    nav.innerHTML = '<button type="button" data-prev aria-label="Potrillo anterior">&larr; Anterior</button><button type="button" data-next aria-label="Potrillo siguiente">Siguiente &rarr;</button>';
+    close.parentNode.insertBefore(nav, close);
+    nav.querySelector('[data-prev]').addEventListener('click', function () { go(d, -1); });
+    nav.querySelector('[data-next]').addEventListener('click', function () { go(d, 1); });
+    d.addEventListener('keydown', function (e) {
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(d, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(d, -1); }
+    });
+  });
 })();
 </script>
 </body>

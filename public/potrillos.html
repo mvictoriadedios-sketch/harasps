@@ -482,6 +482,19 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .btn--more { display: inline-block; }
 .more-link { display: inline-block; margin-top: 2rem; }
 </style>
+<style>
+.camada--prev { margin-top: clamp(4rem, 8vw, 6.5rem) !important; padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-on-green); }
+.camada__head--prev { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; border-bottom: 0; padding-bottom: 0; }
+.camada__head--prev h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; margin: .7rem 0 0; font-weight: 500; letter-spacing: -.01em; }
+.camada__head--prev h2 em { font-style: italic; font-weight: 400; color: var(--sage); }
+.prev__note { margin: 0; max-width: 34ch; font-size: .95rem; color: rgba(255,255,255,.78); }
+</style>
+<style>
+.ficha__nav { position: sticky; top: 0; float: left; z-index: 2; margin: 0.75rem 0 0 0.75rem; display: flex; gap: .4rem; }
+.ficha__nav button { padding: 0.4rem 0.8rem; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-900); background: var(--sage); border: 1px solid var(--sage); cursor: pointer; }
+.ficha__nav button:hover { background: #cbd7b2; }
+@media (max-width: 520px) { .ficha__nav button { padding: 0.4rem 0.6rem; font-size: .62rem; letter-spacing: .08em; } }
+</style>
 </head>
 <body>
 
@@ -618,9 +631,46 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 </li>
       </ul>
     </div>
-    <div class="subpage__more">
-      <p>¿Buscás una camada anterior? Mirá los potrillos de la Selección 2026.</p>
-      <a class="btn btn--line" href="anteriores.html">Camadas anteriores</a>
+    <div class="camada camada--prev" id="anteriores">
+      <div class="camada__head camada__head--prev">
+        <div><p class="eyebrow">Camadas anteriores</p><h2>Selección <em>2026</em></h2></div>
+        <p class="prev__note">Los potrillos de la Selección 2026, vendidos en el remate del 11 de noviembre.</p>
+      </div>
+      <ul class="pgrid">
+<li>
+  <button type="button" class="pcard" data-open="d-euphoria" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Euphoria</span>
+      <span class="pcard__ped">Ermitage Kalone × PS Chloe</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-katana" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Katana</span>
+      <span class="pcard__ped">Kannan × Las Vizcachas Cortona</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-capitan" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Capitán</span>
+      <span class="pcard__ped">Conthargos × PS Cornetina</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+      </ul>
     </div>
   </div>
 </main>
@@ -1004,6 +1054,127 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   </div>
 </dialog>
 
+<dialog class="ficha" id="d-euphoria" aria-labelledby="d-euphoria-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-euphoria-h"><span>PS</span> Euphoria</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Nacimiento</dt><dd>25/10/2025</dd></div>
+        <div><dt>Edad</dt><dd>1 año</dd></div>
+      </dl>
+      
+      <p>Su padre, Ermitage Kalone (Catoki × Bellaventure Kalone), fue campeón de Bélgica en 2023 y estuvo en los Juegos Olímpicos de París 2024 con Gilles Thomas. Sus hijos empiezan a hacerse ver por la sangre, la técnica y la calidad de salto.</p>
+<p>Su madre es PS Chloe, hija de Con Air, sobre una línea materna de Corvet Chardonnay.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Ermitage Kalone</strong><small>por Catoki</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Chloe</strong><small>por Con Air</small></div>
+      </div>
+      <p class="eyebrow">Pedigree</p>
+      <div class="ped" role="group" aria-label="Pedigree de PS Euphoria">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Ermitage Kalone</div>
+<div class="c2" style="grid-row:2 / 4">Catoki</div>
+<div class="c3" style="grid-row:2">Cambridge</div>
+<div class="c3" style="grid-row:3">Bilda</div>
+<div class="c2" style="grid-row:4 / 6">Bellaventure Kalone</div>
+<div class="c3" style="grid-row:4">Kannan</div>
+<div class="c3" style="grid-row:5">Blague du Maury X</div>
+<div class="c1" style="grid-row:6 / 10">PS Chloe</div>
+<div class="c2" style="grid-row:6 / 8">Con Air</div>
+<div class="c3" style="grid-row:6">Contender</div>
+<div class="c3" style="grid-row:7">Fair Lady IX</div>
+<div class="c2" style="grid-row:8 / 10">Corvet Chardonnay</div>
+<div class="c3" style="grid-row:8">Henry Jota Challenger</div>
+<div class="c3" style="grid-row:9">Tres Coronas Sri Lanka</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-katana" aria-labelledby="d-katana-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-katana-h"><span>PS</span> Katana</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Nacimiento</dt><dd>24/12/2025</dd></div>
+        <div><dt>Edad</dt><dd>11 meses</dd></div>
+      </dl>
+      
+      <p>Su padre, Kannan (Voltaire × Cemeta), encabezó el ranking mundial de padrillos de salto de la WBFSH y es el padre de Nino des Buissonnets, campeón olímpico con Steve Guerdat. Cuatro de sus hijos compitieron en los Juegos Olímpicos de París 2024.</p>
+<p>Su madre es Las Vizcachas Cortona, hija de Conthargos, sobre una línea materna de Las Vizcachas Crazia, por Christian.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Kannan</strong><small>por Voltaire</small></div>
+        <div><span class="lbl">Madre</span><strong>Las Vizcachas Cortona</strong><small>por Conthargos</small></div>
+      </div>
+      <p class="eyebrow">Pedigree</p>
+      <div class="ped" role="group" aria-label="Pedigree de PS Katana">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Kannan</div>
+<div class="c2" style="grid-row:2 / 4">Voltaire</div>
+<div class="c3" style="grid-row:2">Furioso II</div>
+<div class="c3" style="grid-row:3">Gogo Moeve</div>
+<div class="c2" style="grid-row:4 / 6">Cemeta</div>
+<div class="c3" style="grid-row:4">Nimmerdor</div>
+<div class="c3" style="grid-row:5">Wozieta</div>
+<div class="c1" style="grid-row:6 / 10">Las Vizcachas Cortona</div>
+<div class="c2" style="grid-row:6 / 8">Conthargos</div>
+<div class="c3" style="grid-row:6">Converter</div>
+<div class="c3" style="grid-row:7">Cajandra Z</div>
+<div class="c2" style="grid-row:8 / 10">Las Vizcachas Crazia</div>
+<div class="c3" style="grid-row:8">Christian</div>
+<div class="c3" style="grid-row:9">Clarita</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-capitan" aria-labelledby="d-capitan-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-capitan-h"><span>PS</span> Capitán</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Macho</dd></div>
+        <div><dt>Nacimiento</dt><dd>11/12/2025</dd></div>
+        <div><dt>Edad</dt><dd>11 meses</dd></div>
+      </dl>
+      <figure class="d-video"><video controls muted playsinline preload="none" poster="img/capitan_poster.jpg" src="vid/capitan.mp4">Tu navegador no puede reproducir este video.</video></figure>
+      <p>Su padre, Conthargos (Converter I × Cajandra Z), fue padrillo de Paul Schockemöhle. Dejó más de 25 hijos aprobados como sementales y caballos con resultados olímpicos.</p>
+<p>Su madre es PS Cornetina, hija de Cornet Obolensky, padrillo número 1 del ranking WBFSH 2025, sobre una línea materna de Dos Lunas Lambada, por Kannan.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Conthargos</strong><small>por Converter I</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Cornetina</strong><small>por Cornet Obolensky</small></div>
+      </div>
+      <p class="eyebrow">Pedigree</p>
+      <div class="ped" role="group" aria-label="Pedigree de PS Capitán">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Conthargos</div>
+<div class="c2" style="grid-row:2 / 4">Converter I</div>
+<div class="c3" style="grid-row:2">Contender</div>
+<div class="c3" style="grid-row:3">Fontirell</div>
+<div class="c2" style="grid-row:4 / 6">Cajandra Z</div>
+<div class="c3" style="grid-row:4">Cart Hago</div>
+<div class="c3" style="grid-row:5">Jalanda</div>
+<div class="c1" style="grid-row:6 / 10">PS Cornetina</div>
+<div class="c2" style="grid-row:6 / 8">Cornet Obolensky</div>
+<div class="c3" style="grid-row:6">Clinton</div>
+<div class="c3" style="grid-row:7">Rabanna V. Clost</div>
+<div class="c2" style="grid-row:8 / 10">Dos Lunas Lambada</div>
+<div class="c3" style="grid-row:8">Kannan</div>
+<div class="c3" style="grid-row:9">Be Eme Fantastica</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="ficha ofr" id="d-oferta" aria-labelledby="d-oferta-h">
   <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
   <div class="ofr__body">
@@ -1213,6 +1384,35 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   ds.forEach(function (d, i) { d.addEventListener('click', function () { go(i); play(); }); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(t); else play(); });
   play();
+})();
+</script>
+<script>
+(function () {
+  var groups = {};
+  document.querySelectorAll('.pcard[data-open]').forEach(function (b) {
+    var ul = b.closest('ul'); if (!ul) return;
+    if (!ul.__ids) ul.__ids = [];
+    ul.__ids.push(b.getAttribute('data-open'));
+  });
+  document.querySelectorAll('ul').forEach(function (ul) { if (ul.__ids) ul.__ids.forEach(function (id) { groups[id] = ul.__ids; }); });
+  function go(d, step) {
+    var ids = groups[d.id]; if (!ids || ids.length < 2) return;
+    var n = document.getElementById(ids[(ids.indexOf(d.id) + step + ids.length) % ids.length]); if (!n) return;
+    d.close(); try { n.showModal(); } catch (e) { n.setAttribute('open', ''); }
+  }
+  document.querySelectorAll('dialog.ficha').forEach(function (d) {
+    var ids = groups[d.id]; if (!ids || ids.length < 2) return;
+    var close = d.querySelector('.ficha__close'); if (!close) return;
+    var nav = document.createElement('div'); nav.className = 'ficha__nav';
+    nav.innerHTML = '<button type="button" data-prev aria-label="Potrillo anterior">&larr; Anterior</button><button type="button" data-next aria-label="Potrillo siguiente">Siguiente &rarr;</button>';
+    close.parentNode.insertBefore(nav, close);
+    nav.querySelector('[data-prev]').addEventListener('click', function () { go(d, -1); });
+    nav.querySelector('[data-next]').addEventListener('click', function () { go(d, 1); });
+    d.addEventListener('keydown', function (e) {
+      if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(d, 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(d, -1); }
+    });
+  });
 })();
 </script>
 </body>
