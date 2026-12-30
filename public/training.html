@@ -492,6 +492,41 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .btn--more { display: inline-block; }
 .more-link { display: inline-block; margin-top: 2rem; }
 </style>
+<style>
+.contact__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.contact h2 { margin-bottom: 1.25rem; }
+.contact .lead { max-width: 34ch; }
+.cform label { display: block; margin: 0 0 1.1rem; font-size: .66rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--sage); }
+.cform input:not(.cform__hp), .cform textarea { display: block; width: 100%; margin-top: .4rem; padding: .75rem .1rem; font: 400 1.05rem var(--sans); letter-spacing: 0; text-transform: none; color: #fff; background: transparent; border: 0; border-bottom: 1px solid var(--line-on-green); border-radius: 0; resize: vertical; }
+.cform input:focus, .cform textarea:focus { outline: 0; border-bottom-color: var(--sage); }
+.cform__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.cform__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.cform__err { margin: 0 0 1rem; color: #ffd9c9; font-size: .92rem; }
+.cform .btn { cursor: pointer; }
+.cform .btn:disabled { opacity: .6; cursor: default; }
+.cform__ok h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 .5rem; }
+.cform__ok p { margin: 0; color: rgba(255,255,255,.85); }
+.contact dl.cdata { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.cdata dd { font: 400 .92rem/1.5 var(--sans); }
+.cdata dd .copy { margin-left: .35rem; }
+.cdata dt { font-size: .6rem; }
+.cdata > div { padding-top: .75rem; }
+.foot { margin-top: 2.5rem; }
+@media (max-width: 820px) { .contact__grid { grid-template-columns: minmax(0, 1fr); } .contact dl.cdata { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .cform__row { grid-template-columns: minmax(0, 1fr); } .contact dl.cdata { grid-template-columns: minmax(0, 1fr); } }
+.site-head .wrap { justify-content: flex-start; }
+.site-head .nav { margin-left: auto; }
+.lang { display: inline-flex; align-items: center; gap: .45rem; margin-left: 1.25rem; padding: .3rem .55rem .3rem .35rem; font: 500 .66rem/1 var(--sans); letter-spacing: .14em; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; cursor: pointer; }
+.lang:hover { border-color: var(--sage); background: rgba(184,198,154,.16); }
+.lang svg { width: 26px; height: 17px; border-radius: 3px; display: block; }
+@media (max-width: 820px) { .site-head .wrap { position: relative; } .lang { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: .75rem; margin: 0; } }
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haras PS">
+<meta property="og:title" content="Haras PS · High Performance">
+<meta property="og:description" content="Cría, desarrollo y training de caballos de salto de alto rendimiento. Selección 2027.">
+<meta property="og:image" content="https://harasps.ar/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -506,6 +541,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
       <a href="index.html#remate">Remate</a>
       <a class="pill" href="#contacto">Contacto</a>
     </nav>
+    <button type="button" class="lang" id="lang-btn" aria-label="Cambiar idioma"></button>
   </div>
 </header>
 <main class="sec on-green subpage" id="training-page">
@@ -543,19 +579,32 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 </main>
 <footer class="sec contact on-green" id="contacto" style="border-top:1px solid var(--line-on-green)">
   <div class="wrap">
-    <p class="eyebrow">Contacto</p>
-    <h2>Contacto</h2>
-    <dl>
+    <div class="contact__grid">
+      <div class="contact__intro">
+        <p class="eyebrow">Contacto</p>
+        <h2>Escribinos</h2>
+        <p class="lead">Contanos qué estás buscando y te respondemos a la brevedad.</p>
+      </div>
+      <div class="contact__box">
+        <form class="cform" id="f-contacto" novalidate>
+          <label>Nombre y apellido<input name="nombre" autocomplete="name" required></label>
+          <div class="cform__row">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Teléfono / WhatsApp (opcional)<input name="telefono" type="tel" autocomplete="tel"></label>
+          </div>
+          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+          <input class="cform__hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="cform__err" id="cf-err" role="alert" hidden></p>
+          <button class="btn btn--solid" type="submit" id="cf-send">Enviar mensaje</button>
+        </form>
+        <div class="cform__ok" id="cf-ok" hidden><h3>¡Gracias!</h3><p>Recibimos tu mensaje. Te respondemos por mail a la brevedad.</p></div>
+      </div>
+    </div>
+    <dl class="cdata">
       <div><dt>Haras</dt><dd>Bragado, Buenos Aires</dd></div>
       <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/harasps/" target="_blank" rel="noopener noreferrer">@harasps</a></dd></div>
-      <div>
-        <dt>Mail</dt>
-        <dd><span id="c-mail">info.harasps@gmail.com</span> <button type="button" class="copy" data-copy="info.harasps@gmail.com" data-target="c-mail" data-label="Copiar">Copiar</button></dd>
-      </div>
-      <div>
-        <dt>Teléfono</dt>
-        <dd><span id="c-tel">11 3944-6942</span> <button type="button" class="copy" data-copy="1139446942" data-target="c-tel" data-label="Copiar">Copiar</button></dd>
-      </div>
+      <div><dt>Mail</dt><dd><span id="c-mail">info.harasps@gmail.com</span> <button type="button" class="copy" data-copy="info.harasps@gmail.com" data-target="c-mail" data-label="Copiar">Copiar</button></dd></div>
+      <div><dt>Teléfono</dt><dd><span id="c-tel">11 3944-6942</span> <button type="button" class="copy" data-copy="1139446942" data-target="c-tel" data-label="Copiar">Copiar</button></dd></div>
     </dl>
     <div class="foot"><span>Haras PS · High Performance</span><span>Argentina &amp; Worldwide</span></div>
   </div>
@@ -766,5 +815,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   play();
 })();
 </script>
+<script src="lang.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
