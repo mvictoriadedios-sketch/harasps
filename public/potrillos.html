@@ -262,6 +262,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap
 .dcar__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .dcar__track::-webkit-scrollbar { display: none; }
 .dcar__track li { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.ficha__media img.wide { object-fit: contain; }
 .dcar__ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; }
 .dcar .album__btn { color: var(--green-900); border-color: var(--green-900); }
 .dcar .album__count { color: var(--green-900); }
@@ -1116,7 +1117,14 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <dialog class="ficha" id="d-euphoria" aria-labelledby="d-euphoria-h">
   <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
   <div class="ficha__grid">
-    <div class="ficha__media"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy"></div>
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Euphoria">
+        <li><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy"></li>
+        <li><img src="img/euphoria-2.jpg" width="850" height="1444" alt="PS Euphoria, retrato" loading="lazy"></li>
+        <li><img src="img/euphoria-3.jpg" class="wide" width="1347" height="1168" alt="PS Euphoria, de cuerpo entero en la pista" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 3</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
     <div class="ficha__body">
       <p class="eyebrow">Selección 2026</p>
       <h3 id="d-euphoria-h"><span>PS</span> Euphoria</h3>
@@ -1156,7 +1164,14 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <dialog class="ficha" id="d-katana" aria-labelledby="d-katana-h">
   <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
   <div class="ficha__grid">
-    <div class="ficha__media"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy"></div>
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Katana">
+        <li><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy"></li>
+        <li><img src="img/katana-3.jpg" width="1067" height="1600" alt="PS Katana, retrato" loading="lazy"></li>
+        <li><img src="img/katana-2.jpg" class="wide" width="1600" height="1067" alt="PS Katana, de perfil en la pista" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 3</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
     <div class="ficha__body">
       <p class="eyebrow">Selección 2026</p>
       <h3 id="d-katana-h"><span>PS</span> Katana</h3>
@@ -1196,7 +1211,14 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <dialog class="ficha" id="d-capitan" aria-labelledby="d-capitan-h">
   <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
   <div class="ficha__grid">
-    <div class="ficha__media"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy"></div>
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Capitán">
+        <li><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy"></li>
+        <li><img src="img/capitan-2.jpg" width="1067" height="1600" alt="PS Capitán, retrato" loading="lazy"></li>
+        <li><img src="img/capitan-3.jpg" class="wide" width="1600" height="1067" alt="PS Capitán, de perfil en la pista" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 3</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
     <div class="ficha__body">
       <p class="eyebrow">Selección 2026</p>
       <h3 id="d-capitan-h"><span>PS</span> Capitán</h3>
