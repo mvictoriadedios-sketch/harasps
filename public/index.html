@@ -1,0 +1,1356 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Haras PS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap">
+<style>
+/* Concept: a deep-green brand site that opens on a full-bleed photo of the mares, then moves through three chapters (Cría, Desarrollo, Training). Single look by choice, taken from the PS logo green. */
+:root {
+  color-scheme: light;
+  --green-900: #003321;
+  --green-800: #07402c;
+  --green-700: #0e4a34;
+  --sage: #b8c69a;
+  --moss: #4d6b36;
+  --paper: #eef1eb;
+  --paper-2: #e3e9de;
+  --ink: #0f1b14;
+  --muted: #516057;
+  --line: #c5cfc0;
+  --line-on-green: rgba(184, 198, 154, 0.3);
+  --display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+html { scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.7; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+.on-green :focus-visible, .site-head :focus-visible, dialog :focus-visible { outline-color: var(--sage); }
+
+.wrap { width: 100%; max-width: 1200px; margin-left: auto; margin-right: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.on-green { background: var(--green-900); color: #fff; }
+.eyebrow { margin: 0; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--moss); }
+.on-green .eyebrow, .ficha .eyebrow.sage { color: var(--sage); }
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap: balance; }
+.sec { padding-block: clamp(4rem, 8vw, 7rem); }
+.sec h2 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1.05; letter-spacing: -0.01em; margin: 0.6rem 0 1.25rem; }
+.lead { margin: 0 0 1rem; max-width: 52ch; font-size: 1.125rem; line-height: 1.7; }
+.on-green .lead { color: rgba(255,255,255,0.88); }
+
+/* Header */
+.site-head { position: fixed; top: 0; left: 0; right: 0; z-index: 20; color: #fff; padding-top: env(safe-area-inset-top, 0px); background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0)); transition: background-color 0.3s ease; }
+.site-head.solid { background: var(--green-900); box-shadow: 0 1px 0 var(--line-on-green); }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 0.9rem; }
+.brand { display: block; line-height: 0; flex: none; }
+.brand img { width: clamp(150px, 17vw, 200px); height: auto; }
+.nav { display: flex; align-items: center; gap: 0 clamp(1.25rem, 3vw, 2.25rem); }
+.nav a { display: inline-block; padding: 0.5rem 0; text-decoration: none; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; border-bottom: 1px solid transparent; white-space: nowrap; }
+.nav a:hover { border-bottom-color: var(--sage); }
+.nav a.pill { padding: 0.55rem 1.1rem; border: 1px solid rgba(255,255,255,0.55); border-radius: 2px; }
+.nav a.pill:hover { border-color: var(--sage); background: rgba(184,198,154,0.14); }
+@media (max-width: 820px) {
+  .site-head { background: var(--green-900); }
+  .site-head .wrap { flex-wrap: wrap; padding-block: 0.6rem 0.3rem; }
+  .brand img { width: 140px; }
+  .nav { width: 100%; justify-content: space-between; gap: 0 0.35rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 0.56rem; letter-spacing: 0.06em; padding: 0.4rem 0; }
+  .nav a.pill { padding: 0.35rem 0.6rem; }
+}
+
+/* Hero */
+.hero { position: relative; min-height: max(620px, min(92vh, 900px)); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: var(--green-900); color: #fff; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 100%); }
+.hero__main { position: relative; z-index: 1; padding-block: 8rem 2.5rem; }
+.hero .eyebrow { color: #fff; }
+.hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.2; letter-spacing: 0; max-width: 26ch; margin: 0.9rem 0 1.75rem; font-weight: 500; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-block; padding: 0.8rem 1.4rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); }
+.btn--solid { background: var(--sage); color: var(--green-900); }
+.btn--solid:hover { background: #cbd7b2; }
+.btn--line { color: #fff; border-color: rgba(255,255,255,0.55); }
+.btn--line:hover { background: rgba(184,198,154,0.16); }
+.hero__strip { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,0.25); }
+.hero__strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hero__strip li + li { border-left: 1px solid rgba(255,255,255,0.25); }
+.hero__strip a { display: block; padding: 1.1rem 1.25rem 1.25rem; text-decoration: none; }
+.hero__strip li:first-child a { padding-left: 0; }
+.hero__strip a:hover b { color: var(--sage); }
+.hero__strip b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.25rem; line-height: 1.3; }
+.hero__strip span { display: block; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+@media (max-width: 820px) {
+  .hero__main { padding-block: 9rem 2rem; }
+  .hero__strip a { padding: 0.9rem 0.75rem 1rem; }
+  .hero__strip b { font-size: 1.05rem; }
+  .hero__strip span { font-size: 0.6rem; letter-spacing: 0.1em; }
+}
+
+/* El haras */
+.about__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.about__grid h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.about__grid p { margin: 0 0 1.25rem; max-width: 56ch; font-size: 1.0625rem; }
+.three { margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.three li { border-bottom: 1px solid var(--line); }
+.three a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.9rem 0; text-decoration: none; font-family: var(--display); font-size: 1.35rem; }
+.three a span { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); align-self: center; }
+.three a:hover { color: var(--moss); }
+.photo { width: 100%; object-fit: cover; background: var(--green-700); }
+.about__photo { aspect-ratio: 3 / 4; }
+
+/* Sobre Haras PS */
+.sobre__top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: end; }
+.sobre__top h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.15; max-width: 22ch; }
+.sobre__p { margin: 0; max-width: 58ch; font-size: 1.125rem; }
+.sobre__p strong { font-weight: 500; color: var(--green-900); box-shadow: inset 0 -0.4em 0 rgba(184,198,154,0.55); }
+.stats { margin: 0; border-top: 1px solid var(--line); }
+.stats div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; align-items: center; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.stats dt { font-family: var(--display); font-size: 2.4rem; line-height: 1; color: var(--green-900); font-variant-numeric: tabular-nums; }
+.stats dd { margin: 0; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
+.ejes { list-style: none; margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+.ejes a { display: block; text-decoration: none; }
+.eje__img { display: block; overflow: hidden; background: var(--green-700); }
+.eje__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 0.5s ease; }
+.ejes a:hover .eje__img img { transform: scale(1.04); }
+.eje__n { display: block; margin-top: 1.1rem; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--moss); }
+.ejes h3 { font-size: 1.9rem; line-height: 1.15; margin: 0.15rem 0 0.5rem; }
+.ejes p { margin: 0 0 0.9rem; max-width: 40ch; }
+.eje__cta { display: inline-block; padding-bottom: 0.15rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; border-bottom: 1px solid var(--moss); }
+@media (prefers-reduced-motion: reduce) { .eje__img img { transition: none; } .ejes a:hover .eje__img img { transform: none; } }
+@media (max-width: 900px) { .sobre__top { grid-template-columns: minmax(0, 1fr); } .ejes { grid-template-columns: minmax(0, 1fr); max-width: 460px; } }
+
+/* Cría */
+.cria__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: end; }
+.cria__photo { aspect-ratio: 3 / 2; }
+.camada { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.camada__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-on-green); }
+.camada__head h3 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.camada__head span { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+.pgrid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; }
+.pgrid > li { display: flex; }
+.pcard { display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left; background: var(--green-800); border: 1px solid var(--line-on-green); cursor: pointer; }
+.pcard:hover { border-color: var(--sage); }
+.pcard__img { position: relative; display: block; overflow: hidden; background: var(--green-700); }
+.pcard__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; transition: transform 0.5s ease; }
+.pcard:hover .pcard__img img { transform: scale(1.03); }
+.chips { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { display: inline-block; padding: 0.3rem 0.75rem; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: rgba(0, 30, 20, 0.78); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; }
+.chip--a { background: var(--sage); color: var(--green-900); border-color: var(--sage); }
+.pcard__img--ph { background: linear-gradient(160deg, var(--green-700), var(--green-900)); aspect-ratio: 4 / 5; }
+.ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 100%; min-height: 100%; text-align: center; color: var(--sage); }
+.ph b { font-family: var(--display); font-weight: 500; font-size: 3.2rem; letter-spacing: 0.06em; line-height: 1; }
+.ph i { font-style: normal; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.pcard__img--ph .ph { position: absolute; inset: 0; }
+.ph--big { aspect-ratio: 598 / 854; background: linear-gradient(160deg, var(--green-700), var(--green-900)); }
+.ph--big b { font-size: 4.5rem; }
+.pcard__txt { display: block; padding: 1.1rem 1.1rem 1.25rem; }
+.pcard__name { display: block; font-family: var(--display); font-size: 1.55rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; }
+.pcard__name span { color: var(--sage); }
+.pcard__ped { display: block; margin-top: 0.4rem; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+.pcard__cta { display: inline-block; margin-top: 0.9rem; padding-bottom: 0.15rem; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; border-bottom: 1px solid var(--sage); }
+@media (prefers-reduced-motion: reduce) { .pcard__img img { transition: none; } .pcard:hover .pcard__img img { transform: none; } }
+
+/* Desarrollo / Training */
+.split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: center; }
+.split--rev { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.split__photo { aspect-ratio: 4 / 5; max-height: 640px; }
+.tomas, .alumnos { margin-top: clamp(3rem, 6vw, 5rem); }
+.tomas h3, .alumnos h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 1rem; }
+.tomas { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.num-note { margin: 2rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-family: var(--display); font-size: 1.25rem; max-width: 36ch; }
+.on-green .num-note { border-top-color: var(--line-on-green); }
+
+/* Nuestra cría */
+.nuestra { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.sub-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-on-green); }
+.sub-head h3 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
+.sub-head span { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+.nuestra__text { max-width: 60ch; margin: 1.5rem 0 0; font-size: 1.0625rem; color: rgba(255,255,255,0.88); }
+.gal { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 1rem; margin: 2rem 0 0; }
+.gal figure { margin: 0; position: relative; overflow: hidden; background: var(--green-700); min-width: 0; }
+.gal img { width: 100%; height: 100%; object-fit: cover; }
+.gal .g1 { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 3; }
+.gal .g3 { grid-column: 1; grid-row: 2; aspect-ratio: 4 / 3; }
+.gal .g2 { grid-column: 2; grid-row: 1 / 3; }
+.gal figcaption { position: absolute; left: 0.75rem; bottom: 0.75rem; padding: 0.3rem 0.75rem; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: rgba(0,30,20,0.78); border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; }
+.soon { margin: 2rem 0 0; padding: 2rem; border: 1px dashed var(--line-on-green); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; justify-content: space-between; }
+.soon p { margin: 0; max-width: 56ch; color: rgba(255,255,255,0.85); }
+.soon .chip { flex: none; }
+@media (max-width: 700px) {
+  .gal { grid-template-columns: minmax(0, 1fr); }
+  .gal .g1, .gal .g3 { grid-column: 1; }
+  .gal .g1 { grid-row: 1; } .gal .g2 { grid-column: 1; grid-row: 2; aspect-ratio: 3 / 4; } .gal .g3 { grid-row: 3; }
+}
+
+/* Galería */
+.album { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.album__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-on-green); }
+.album__bar h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.album__ctl { display: flex; align-items: center; gap: 0.75rem; }
+.album__count { min-width: 3.5rem; text-align: right; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; color: var(--sage); font-variant-numeric: tabular-nums; }
+.album__btn { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; font-size: 1.1rem; line-height: 1; color: #fff; background: transparent; border: 1px solid var(--line-on-green); border-radius: 50%; cursor: pointer; }
+.album__btn:hover:not(:disabled) { border-color: var(--sage); background: rgba(184,198,154,0.14); }
+.album__btn:disabled { opacity: 0.35; cursor: default; }
+.album__track { display: flex; gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.album__track::-webkit-scrollbar { display: none; }
+.album__track li { flex: none; scroll-snap-align: start; height: clamp(260px, 46vw, 540px); background: var(--green-700); }
+.album__track img { display: block; height: 100%; width: 100%; max-width: none; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .album__track { scroll-behavior: auto; } }
+
+/* Training horses */
+.tr-list { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.tr-list > h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); padding-bottom: 1rem; border-bottom: 1px solid var(--line-on-green); }
+.tgrid { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 1.5rem; }
+.tcard { background: var(--green-800); border: 1px solid var(--line-on-green); }
+.tcard__media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--green-700); overflow: hidden; }
+.tcard__media img.wm { width: 34%; opacity: 0.22; }
+.tcard__media video, .tcard__media img.ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--green-900); }
+.tcard__txt { padding: 1.1rem 1.1rem 1.25rem; }
+.tcard h4 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.55rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; }
+.tcard h4 span { color: var(--sage); }
+.tcard p { margin: 0.4rem 0 0; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+/* Remate */
+.remate { background: var(--paper-2); }
+.remate__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 3rem clamp(2rem, 6vw, 5rem); align-items: start; }
+.remate h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; margin: 0.6rem 0 1.25rem; }
+.count { display: flex; align-items: baseline; gap: 0.9rem; margin: 1.75rem 0 2rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
+.count b { font-family: var(--display); font-weight: 500; font-size: clamp(3.5rem, 8vw, 5.5rem); line-height: 1; color: var(--green-900); font-variant-numeric: tabular-nums; }
+.count span { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.rfacts { margin: 0; }
+.rfacts div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.5rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.rfacts dt { color: var(--muted); font-size: 0.9rem; }
+.rfacts dd { margin: 0; }
+.rfacts a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.cal { background: var(--paper); border: 1px solid var(--line); padding: clamp(1.25rem, 3vw, 2rem); }
+.cal__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.cal__head h3 { font-size: 1.7rem; text-transform: capitalize; }
+.cal__head span { font-size: 0.8rem; color: var(--muted); }
+.cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: center; }
+.cal__grid .dow { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-bottom: 0.4rem; }
+.cal__grid .d { font-family: var(--display); font-size: 1.15rem; line-height: 1; padding: 0.75rem 0; font-variant-numeric: tabular-nums; }
+.cal__grid .d.past { color: #9aa79f; }
+.cal__grid .d.today { outline: 1px solid var(--moss); outline-offset: -1px; }
+.cal__grid .d.event { background: var(--green-900); color: #fff; }
+.cal__note { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 0.92rem; color: var(--muted); }
+.cal__note strong { color: var(--ink); font-weight: 500; }
+
+/* Contacto */
+.contact h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.6rem 0 2.5rem; }
+.contact dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; margin: 0; }
+.contact dl > div { min-width: 0; border-top: 1px solid var(--line-on-green); padding-top: 1rem; }
+.contact dt { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+.contact dd { margin: 0.25rem 0 0; font-family: var(--display); font-size: 1.3rem; line-height: 1.35; overflow-wrap: anywhere; }
+.contact dd a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.copy { margin-left: 0.5rem; padding: 0.25rem 0.6rem; font: 500 0.66rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; background: transparent; border: 1px solid var(--line-on-green); cursor: pointer; vertical-align: middle; }
+.copy:hover { border-color: var(--sage); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line-on-green); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); }
+
+/* Ficha (dialog) */
+.ficha { width: min(1000px, calc(100vw - 24px)); max-width: none; max-height: calc(100vh - 24px); padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: auto; }
+.ficha::backdrop { background: rgba(0, 22, 14, 0.78); }
+.ficha__close { position: sticky; top: 0; float: right; z-index: 2; margin: 0.75rem 0.75rem 0 0; padding: 0.4rem 0.8rem; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: #fff; background: var(--green-900); border: 0; cursor: pointer; }
+.ficha__grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 3rem); padding: clamp(1.25rem, 4vw, 2.5rem); clear: both; align-items: start; }
+.ficha__media img { width: 100%; aspect-ratio: 598 / 854; object-fit: cover; background: var(--green-700); }
+.dcar__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.dcar__track::-webkit-scrollbar { display: none; }
+.dcar__track li { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.dcar__ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; }
+.dcar .album__btn { color: var(--green-900); border-color: var(--green-900); }
+.dcar .album__count { color: var(--green-900); }
+.ofertar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 1.5rem 0 !important; }
+.ofertar__btn { display: inline-block; padding: 0.85rem 1.5rem; background: var(--green-900); color: #fff; text-decoration: none; font: 500 0.74rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+.ofertar__btn:hover { background: var(--green-800); }
+.ofr { width: min(520px, calc(100vw - 24px)); }
+.ofr__body { padding: clamp(1.5rem, 4vw, 2.25rem); }
+.ofr h3 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+.ofr__for { margin: 0 0 0.5rem; }
+.ofr__note { font-size: 0.85rem; color: var(--muted); margin: 0 0 1.25rem; }
+.ofr label { display: block; margin: 0 0 1rem; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.ofr input, .ofr textarea { display: block; width: 100%; margin-top: 0.35rem; padding: 0.7rem 0.8rem; font: 400 1rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 0; }
+.ofr input:focus, .ofr textarea:focus { outline: 2px solid var(--green-800); outline-offset: 1px; }
+.ofr__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ofr__err { margin: 0 0 1rem; padding: 0.6rem 0.8rem; font-size: 0.9rem; color: #7a1f1f; background: #f6e3e3; }
+.ofr button[type=submit] { border: 0; cursor: pointer; }
+.ofr button[data-close2] { border: 0; cursor: pointer; }
+.ofertar button.ofertar__btn { border: 0; cursor: pointer; }
+.ofertar span { font-size: 0.85rem; color: var(--muted); max-width: 40ch; }
+.ficha__body { min-width: 0; }
+.ficha h3 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0.3rem 0 1rem; }
+.ficha h3 span { color: var(--moss); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0 0 1.5rem; }
+.meta div { min-width: 0; }
+.meta dt { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.ficha__body p { margin: 0 0 1rem; max-width: 60ch; }
+.d-video { margin: 0 0 1.5rem; }
+.d-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--green-900); }
+.parents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 1.5rem 0 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.parents .lbl { display: block; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.parents strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.45rem; line-height: 1.2; overflow-wrap: break-word; }
+.parents small { display: block; font-size: 0.82rem; color: var(--muted); }
+.ficha .eyebrow + .ped { margin-top: 0.75rem; }
+.ped { display: grid; grid-template-columns: 1.15fr 1.1fr 1fr; grid-template-rows: auto repeat(8, minmax(2.5rem, auto)); border: 1px solid var(--line); background: var(--paper); }
+.ped > div { display: flex; align-items: center; min-width: 0; padding: 0.4rem 0.65rem; border-top: 1px solid var(--line); border-left: 1px solid var(--line); overflow-wrap: break-word; }
+.ped .h { grid-row: 1; border-top: 0; background: var(--paper-2); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.ped .h1 { grid-column: 1; border-left: 0; } .ped .h2 { grid-column: 2; } .ped .h3 { grid-column: 3; }
+.ped .c1 { grid-column: 1; border-left: 0; background: var(--green-900); color: #fff; border-top-color: var(--line-on-green); font-family: var(--display); font-size: 1.02rem; line-height: 1.25; }
+.ped .c2 { grid-column: 2; background: var(--paper-2); font-family: var(--display); font-size: 0.92rem; line-height: 1.25; }
+.ped .c3 { grid-column: 3; font-size: 0.78rem; line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .about__grid, .cria__top, .split, .split--rev, .remate__grid { grid-template-columns: minmax(0, 1fr); }
+  .about__photo, .split__photo { max-width: 420px; }
+  .ficha__grid { grid-template-columns: minmax(0, 1fr); }
+  .ficha__media { max-width: 260px; }
+  .contact dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pgrid, .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .pcard__name, .tcard h4 { font-size: 1.1rem; }
+  .pcard__txt, .tcard__txt { padding: 0.85rem 0.75rem 1rem; }
+  .chip { font-size: 0.56rem; padding: 0.25rem 0.55rem; letter-spacing: 0.1em; }
+  .parents { gap: 1rem; }
+  .ped > div { padding: 0.35rem 0.45rem; }
+  .ped .c1 { font-size: 0.92rem; } .ped .c2 { font-size: 0.85rem; } .ped .c3 { font-size: 0.74rem; }
+  .contact dl { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-head" id="sitehead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Haras PS, inicio"><img src="img/logo-h.png" width="900" height="228" alt="Haras PS High Performance"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#potrillos">Potrillos</a>
+      <a href="#haras">Sobre PS</a>
+      <a href="#cria">Cría</a>
+      <a href="#desarrollo">Desarrollo</a>
+      <a href="#training">Training</a>
+      <a href="#remate">Remate</a>
+      <a class="pill" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img src="img/banner.jpg" width="1920" height="1280" alt="Yeguas jóvenes de Haras PS mirando a cámara en el campo">
+  <div class="wrap hero__main">
+    <p class="eyebrow">Argentina &amp; Worldwide</p>
+    <h1>Cría, desarrollo y training de caballos de salto de alto rendimiento</h1>
+    <div class="hero__cta">
+      <a class="btn btn--solid" href="#cria">Ver la cría</a>
+      <a class="btn btn--line" href="#contacto">Contacto</a>
+    </div>
+  </div>
+  <div class="hero__strip">
+    <div class="wrap">
+      <ul>
+        <li><a href="#cria"><span>01</span><b>Cría</b></a></li>
+        <li><a href="#desarrollo"><span>02</span><b>Desarrollo</b></a></li>
+        <li><a href="#training"><span>03</span><b>Training</b></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-green" id="potrillos">
+  <div class="wrap">
+    <div class="camada" id="seleccion-2027">
+      <div class="camada__head"><h3>Selección 2027</h3><span>Pedigrí de cada potrillo · fotos próximamente</span></div>
+      <ul class="pgrid">
+<li>
+  <button type="button" class="pcard" data-open="d-chacal" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/chacal.jpg" width="598" height="854" alt="PS Chakal, potrillo alazán con lista blanca" loading="lazy">
+      <span class="chips"><span class="chip">Nac · 2026</span><span class="chip chip--a">Macho</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Chakal</span>
+      <span class="pcard__ped">Chac Fly PS × Dos Lunas Lambada</span>
+      <span class="pcard__cta">Ver fotos y pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-1" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Baronesa</span>
+      <span class="pcard__ped">El Barone 111 Z × C.P. Cintra</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-3" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name">Nombre a definir</span>
+      <span class="pcard__ped">Halifax van het Kluizebos × PS Tomasa</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-4" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name">Nombre a definir</span>
+      <span class="pcard__ped">Chacoon Blue × Gama Lallana</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-5" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Macho</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Bacardi</span>
+      <span class="pcard__ped">El Barone 111 Z × La Marianita Bachelen</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-6" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name">Nombre a definir</span>
+      <span class="pcard__ped">Aganix du Seigneur × Las Vizcachas Cortona</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-7" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name">Nombre a definir</span>
+      <span class="pcard__ped">Dominator 2000 Z × PS Cornetina</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-8" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Hannah</span>
+      <span class="pcard__ped">Halifax van het Kluizebos × PS Emilia</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-9" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Penny Lane</span>
+      <span class="pcard__ped">Pegase van&#x27;t Ruytershof × PS Emilia</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-p27-10" aria-haspopup="dialog">
+    <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
+      <span class="chips"><span class="chip">Camada 2027</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name">Nombre a definir</span>
+      <span class="pcard__ped">Chacoon Blue × Corvet Quantina</span>
+      <span class="pcard__cta">Ver pedigrí</span>
+    </span>
+  </button>
+</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="haras">
+  <div class="wrap">
+    <div class="sobre__top">
+      <div>
+        <p class="eyebrow">Sobre Haras PS</p>
+        <h2>Criamos, desarrollamos y entrenamos caballos de salto, bajo una misma mirada</h2>
+        <p class="sobre__p">Haras PS reúne en un solo lugar la <strong>cría</strong>, el <strong>desarrollo</strong> y el <strong>training</strong> de caballos de salto. Lo lidera Tomás Pazos, con experiencia en <strong>salto de primera categoría</strong>, y trabaja con la mejor sangre del mundo sobre el Silla Argentino.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>+10</dt><dd>años de cría de caballos Silla Argentino</dd></div>
+        <div><dt>+10</dt><dd>alumnos en clases de pista</dd></div>
+        <div><dt>3</dt><dd>áreas de trabajo: cría, desarrollo y training</dd></div>
+      </dl>
+    </div>
+    <ul class="ejes">
+      <li>
+        <a href="#cria">
+          <span class="eje__img"><img src="img/nc-yegua.jpg" width="1400" height="1050" alt="Yegua con su potrillo en el campo" loading="lazy" style="object-position:55% 50%"></span>
+          <span class="eje__n">01</span>
+          <h3>Cría</h3>
+          <p>Más de 10 años criando caballos Silla Argentino y potrillos con genética de todo el mundo. Traemos la mejor sangre y la combinamos con las yeguas de la casa.</p>
+          <span class="eje__cta">Ver la cría</span>
+        </a>
+      </li>
+      <li>
+        <a href="#desarrollo">
+          <span class="eje__img"><img src="img/cabeza.jpg" width="900" height="1350" alt="Primer plano de una yegua entre las hojas del maíz" loading="lazy"></span>
+          <span class="eje__n">02</span>
+          <h3>Desarrollo</h3>
+          <p>Desarrollamos caballos de todas las categorías, con un plan para cada uno.</p>
+          <span class="eje__cta">Ver desarrollo</span>
+        </a>
+      </li>
+      <li>
+        <a href="#training">
+          <span class="eje__img"><img src="img/training-cover.jpg" width="900" height="1125" alt="Tomás Pazos y su caballo saltando un obstáculo de colores" loading="lazy" style="object-position:50% 40%"></span>
+          <span class="eje__n">03</span>
+          <h3>Training</h3>
+          <p>La experiencia en salto de primera categoría de Tomás Pazos, al servicio del caballo y del jinete. Además, clases en pista para más de 10 alumnos.</p>
+          <span class="eje__cta">Ver training</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+    <div class="wrap split tomas">
+      <img class="photo split__photo" src="img/tomas.jpg" width="684" height="1024" alt="Tomás Pazos sonriendo a caballo, en blanco y negro" loading="lazy" style="object-position:50% 25%">
+      <div>
+        <p class="eyebrow">Tomás Pazos</p>
+        <h3>Jinete y entrenador, al frente del haras</h3>
+        <p class="sobre__p">Tomás lidera Haras PS con la experiencia de una carrera en <strong>salto de primera categoría</strong>. Esa mirada de pista guía la elección de la sangre, el desarrollo de cada caballo y el trabajo con los jinetes.</p>
+      </div>
+    </div>
+</section>
+
+<section class="sec on-green" id="cria">
+  <div class="wrap">
+    <div class="cria__top">
+      <div>
+        <p class="eyebrow">Cría</p>
+        <h2>Yeguas de la casa y padrillos de primer nivel</h2>
+        <p class="lead">Yeguas de la casa como PS Cornetina, PS Chloe y PS Tomasa, con padrillos como Conthargos, Kannan y Ermitage Kalone.</p>
+      </div>
+      <img class="photo cria__photo" src="img/cria-tomas.jpg" width="1600" height="1067" alt="Tomás Pazos acariciando a un potrillo junto a su madre en el campo" loading="lazy">
+    </div>
+
+    <div class="nuestra" id="nuestra-cria">
+      <div class="sub-head"><h3>Nuestra cría</h3><span>Única Fe · Bragado</span></div>
+      <p class="nuestra__text">Las yeguas y sus potrillos se crían a campo, en Única Fe, Bragado, Buenos Aires. La cría está a cargo de Leticia Marcó, veterinaria.</p>
+      <div class="gal">
+        <figure class="g1"><img src="img/nc-yegua.jpg" width="1400" height="1050" alt="Yegua castaña con su potrillo mamando en un potrero de pasto alto" loading="lazy"><figcaption>Yeguas y potrillos</figcaption></figure>
+        <figure class="g2"><img src="img/nc-potrillo.jpg" width="1000" height="1333" alt="Potrillo oscuro mirando a cámara junto a su madre en el campo" loading="lazy"><figcaption>Potrillos</figcaption></figure>
+        <figure class="g3"><img src="img/nc-galpon.jpg" width="1400" height="1050" alt="Galería de boxes de ladrillo con canteros de pasto" loading="lazy"><figcaption>Única Fe, Bragado</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="camada" id="seleccion-2026">
+      <div class="camada__head">
+        <h3>Selección 2026</h3>
+        <span>3 potrillos · remate del 11 de noviembre</span>
+      </div>
+      <ul class="pgrid">
+<li>
+  <button type="button" class="pcard" data-open="d-euphoria" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy">
+      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Euphoria</span>
+      <span class="pcard__ped">Ermitage Kalone × PS Chloe</span>
+      <span class="pcard__cta">Ver ficha</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-katana" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy">
+      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Hembra</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Katana</span>
+      <span class="pcard__ped">Kannan × Las Vizcachas Cortona</span>
+      <span class="pcard__cta">Ver ficha</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-capitan" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy">
+      <span class="chips"><span class="chip">Nac · 2025</span><span class="chip chip--a">Macho</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Capitán</span>
+      <span class="pcard__ped">Conthargos × PS Cornetina</span>
+      <span class="pcard__cta">Ver ficha y video</span>
+    </span>
+  </button>
+</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec" id="desarrollo">
+  <div class="wrap split">
+    <img class="photo split__photo" src="img/cabeza.jpg" width="900" height="1350" alt="Primer plano de una yegua de Haras PS entre las hojas del maíz" loading="lazy">
+    <div>
+      <p class="eyebrow">Desarrollo</p>
+      <h2>Se trabajan sueltos en la pista</h2>
+      <p class="lead">Los caballos se trabajan sueltos en la pista y empiezan a saltar en libertad, como PS Euphoria con un año.</p>
+      <p class="num-note">Cada caballo tiene su propio plan de desarrollo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-green" id="training">
+  <div class="wrap split split--rev">
+    <div>
+      <p class="eyebrow">Training</p>
+      <h2>De la pista del haras a los Grandes Premios</h2>
+      <p class="lead">Caballos preparados para competir en salto, de la pista del haras a los Grandes Premios.</p>
+    </div>
+    <img class="photo split__photo" src="img/training-cover.jpg" width="900" height="1125" alt="Tomás Pazos y su caballo saltando un obstáculo de colores" loading="lazy" style="object-position:50% 40%">
+  </div>
+  <div class="wrap album" id="album">
+    <div class="album__bar">
+      <h3>En la pista</h3>
+      <div class="album__ctl">
+        <span class="album__count" id="album-count" aria-live="polite">1 / 9</span>
+        <button type="button" class="album__btn" id="album-prev" aria-label="Foto anterior">&larr;</button>
+        <button type="button" class="album__btn" id="album-next" aria-label="Foto siguiente">&rarr;</button>
+      </div>
+    </div>
+    <ul class="album__track" id="album-track" tabindex="0" aria-label="Galería de fotos de pista">
+        <li style="aspect-ratio:1024 / 683"><img src="img/tr1.jpg" width="1024" height="683" alt="Tomás Pazos con el cinto de premio tras una prueba" loading="lazy"></li>
+        <li style="aspect-ratio:1080 / 720"><img src="img/tr2.jpg" width="1080" height="720" alt="Caballo bayo saltando frente al público de la tribuna" loading="lazy"></li>
+        <li style="aspect-ratio:1440 / 1440"><img src="img/tr3.jpg" width="1440" height="1440" alt="Caballo castaño y jinete saltando una barra Longines" loading="lazy"></li>
+        <li style="aspect-ratio:1080 / 720"><img src="img/tr4.jpg" width="1080" height="720" alt="Caballo castaño saltando un obstáculo de flores celestes" loading="lazy"></li>
+        <li style="aspect-ratio:1800 / 1200"><img src="img/tr5.jpg" width="1800" height="1200" alt="Caballo castaño saltando en una pista con carpa blanca" loading="lazy"></li>
+        <li style="aspect-ratio:1048 / 699"><img src="img/tr6.jpg" width="1048" height="699" alt="Caballo oscuro y jinete en un salto de gran premio" loading="lazy"></li>
+        <li style="aspect-ratio:1600 / 1066"><img src="img/tr7.jpg" width="1600" height="1066" alt="Jinete y caballo castaño en el calentamiento de la pista" loading="lazy"></li>
+        <li style="aspect-ratio:853 / 1280"><img src="img/tr8.jpg" width="853" height="1280" alt="Jinete entrando a la pista bajo el pórtico del Gran Premio Aniversario" loading="lazy"></li>
+        <li style="aspect-ratio:960 / 641"><img src="img/tr9.jpg" width="960" height="641" alt="Caballo castaño saltando un obstáculo en un campo con árboles" loading="lazy"></li>
+    </ul>
+  </div>
+  <div class="wrap split alumnos">
+    <img class="photo split__photo" src="img/alumnos.jpg" width="1066" height="1600" alt="Una alumna a caballo recibe indicaciones de Tomás en la pista cubierta" loading="lazy" style="object-position:50% 50%">
+    <div>
+      <p class="eyebrow">Alumnos</p>
+      <h3>Clases en pista para más de 10 alumnos</h3>
+      <p class="lead">Además de preparar caballos, Tomás da clases en pista: acompaña a cada jinete y a su caballo, paso a paso, con la experiencia de la alta competencia.</p>
+    </div>
+  </div>
+  <div class="wrap tr-list">
+    <h3>Caballos en training</h3>
+    <ul class="tgrid">
+      <li class="tcard">
+        <div class="tcard__media"><img class="wm" src="img/mark.png" alt=""><span class="chips"><span class="chip">Training</span><span class="chip chip--a">Cría PS</span></span></div>
+        <div class="tcard__txt"><h4><span>PS</span> Emilia</h4><p>Cría PS</p></div>
+      </li>
+      <li class="tcard">
+        <div class="tcard__media"><img class="wm" src="img/mark.png" alt=""><span class="chips"><span class="chip">Training</span></span></div>
+        <div class="tcard__txt"><h4>Las Vizcachas Claudius</h4><p>En training</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec remate" id="remate">
+  <div class="wrap remate__grid">
+    <div>
+      <p class="eyebrow">Remate</p>
+      <h2>Próximo remate: <span id="r-mes">abril</span></h2>
+      <p class="lead" style="color:var(--muted)">Haras PS participa de los remates de Fin del Mundo Remates, en vivo y con pre-ofertas. La fecha del próximo se confirma más adelante.</p>
+      <div class="count"><b id="r-dias">–</b><span id="r-label">días</span></div>
+      <dl class="rfacts">
+        <div><dt>Próximo</dt><dd id="r-prox">Abril de 2027, fecha a confirmar</dd></div>
+        <div><dt>Anterior</dt><dd>Miércoles 11 de noviembre de 2026, en vivo con pre-ofertas</dd></div>
+        <div><dt>Martillo</dt><dd>Fin del Mundo Remates · <a href="https://www.findelmundoremates.com" target="_blank" rel="noopener noreferrer">findelmundoremates.com</a></dd></div>
+      </dl>
+    </div>
+    <div class="cal" aria-live="polite">
+      <div class="cal__head"><h3 id="cal-title">Abril 2027</h3><span id="cal-state">fecha a confirmar</span></div>
+      <ul class="cal__grid" id="cal-grid"></ul>
+      <p class="cal__note" id="cal-note">El calendario se actualiza solo con la fecha del próximo remate.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="sec contact on-green" id="contacto" style="border-top:1px solid var(--line-on-green)">
+  <div class="wrap">
+    <p class="eyebrow">Contacto</p>
+    <h2>Hablemos de los potrillos</h2>
+    <dl>
+      <div><dt>Haras</dt><dd>Bragado, Buenos Aires</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/harasps/" target="_blank" rel="noopener noreferrer">@harasps</a></dd></div>
+      <div>
+        <dt>Mail</dt>
+        <dd><span id="c-mail">info.harasps@gmail.com</span> <button type="button" class="copy" data-copy="info.harasps@gmail.com" data-target="c-mail" data-label="Copiar">Copiar</button></dd>
+      </div>
+      <div>
+        <dt>Teléfono</dt>
+        <dd><span id="c-tel">11 3944-6942</span> <button type="button" class="copy" data-copy="1139446942" data-target="c-tel" data-label="Copiar">Copiar</button></dd>
+      </div>
+    </dl>
+    <div class="foot"><span>Haras PS · High Performance</span><span>Argentina &amp; Worldwide</span></div>
+  </div>
+</footer>
+
+<dialog class="ficha" id="d-euphoria" aria-labelledby="d-euphoria-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-euphoria-h"><span>PS</span> Euphoria</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Nacimiento</dt><dd>25/10/2025</dd></div>
+        <div><dt>Edad</dt><dd>1 año</dd></div>
+      </dl>
+      
+      <p>Su padre, Ermitage Kalone (Catoki × Bellaventure Kalone), fue campeón de Bélgica en 2023 y estuvo en los Juegos Olímpicos de París 2024 con Gilles Thomas. Sus hijos empiezan a hacerse ver por la sangre, la técnica y la calidad de salto.</p>
+<p>Su madre es PS Chloe, hija de Con Air, sobre una línea materna de Corvet Chardonnay.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Ermitage Kalone</strong><small>por Catoki</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Chloe</strong><small>por Con Air</small></div>
+      </div>
+            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Euphoria%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Euphoria</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de PS Euphoria">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Ermitage Kalone</div>
+<div class="c2" style="grid-row:2 / 4">Catoki</div>
+<div class="c3" style="grid-row:2">Cambridge</div>
+<div class="c3" style="grid-row:3">Bilda</div>
+<div class="c2" style="grid-row:4 / 6">Bellaventure Kalone</div>
+<div class="c3" style="grid-row:4">Kannan</div>
+<div class="c3" style="grid-row:5">Blague du Maury X</div>
+<div class="c1" style="grid-row:6 / 10">PS Chloe</div>
+<div class="c2" style="grid-row:6 / 8">Con Air</div>
+<div class="c3" style="grid-row:6">Contender</div>
+<div class="c3" style="grid-row:7">Fair Lady IX</div>
+<div class="c2" style="grid-row:8 / 10">Corvet Chardonnay</div>
+<div class="c3" style="grid-row:8">Henry Jota Challenger</div>
+<div class="c3" style="grid-row:9">Tres Coronas Sri Lanka</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-katana" aria-labelledby="d-katana-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-katana-h"><span>PS</span> Katana</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Nacimiento</dt><dd>24/12/2025</dd></div>
+        <div><dt>Edad</dt><dd>11 meses</dd></div>
+      </dl>
+      
+      <p>Su padre, Kannan (Voltaire × Cemeta), encabezó el ranking mundial de padrillos de salto de la WBFSH y es el padre de Nino des Buissonnets, campeón olímpico con Steve Guerdat. Cuatro de sus hijos compitieron en los Juegos Olímpicos de París 2024.</p>
+<p>Su madre es Las Vizcachas Cortona, hija de Conthargos, sobre una línea materna de Las Vizcachas Crazia, por Christian.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Kannan</strong><small>por Voltaire</small></div>
+        <div><span class="lbl">Madre</span><strong>Las Vizcachas Cortona</strong><small>por Conthargos</small></div>
+      </div>
+            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Katana%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Katana</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de PS Katana">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Kannan</div>
+<div class="c2" style="grid-row:2 / 4">Voltaire</div>
+<div class="c3" style="grid-row:2">Furioso II</div>
+<div class="c3" style="grid-row:3">Gogo Moeve</div>
+<div class="c2" style="grid-row:4 / 6">Cemeta</div>
+<div class="c3" style="grid-row:4">Nimmerdor</div>
+<div class="c3" style="grid-row:5">Wozieta</div>
+<div class="c1" style="grid-row:6 / 10">Las Vizcachas Cortona</div>
+<div class="c2" style="grid-row:6 / 8">Conthargos</div>
+<div class="c3" style="grid-row:6">Converter</div>
+<div class="c3" style="grid-row:7">Cajandra Z</div>
+<div class="c2" style="grid-row:8 / 10">Las Vizcachas Crazia</div>
+<div class="c3" style="grid-row:8">Christian</div>
+<div class="c3" style="grid-row:9">Clarita</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-capitan" aria-labelledby="d-capitan-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026</p>
+      <h3 id="d-capitan-h"><span>PS</span> Capitán</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Macho</dd></div>
+        <div><dt>Nacimiento</dt><dd>11/12/2025</dd></div>
+        <div><dt>Edad</dt><dd>11 meses</dd></div>
+      </dl>
+      <figure class="d-video"><video controls muted playsinline preload="none" poster="img/capitan_poster.jpg" src="vid/capitan.mp4">Tu navegador no puede reproducir este video.</video></figure>
+      <p>Su padre, Conthargos (Converter I × Cajandra Z), fue padrillo de Paul Schockemöhle. Dejó más de 25 hijos aprobados como sementales y caballos con resultados olímpicos.</p>
+<p>Su madre es PS Cornetina, hija de Cornet Obolensky, padrillo número 1 del ranking WBFSH 2025, sobre una línea materna de Dos Lunas Lambada, por Kannan.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Conthargos</strong><small>por Converter I</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Cornetina</strong><small>por Cornet Obolensky</small></div>
+      </div>
+            <p class="ofertar"><a class="ofertar__btn" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20hacer%20una%20oferta%20por%20PS%20Capit%C3%A1n%20%28Selecci%C3%B3n%202026%29.%20Mi%20oferta%20es%3A%20US%24%20" target="_blank" rel="noopener">Ofertar por PS Capitán</a><span>Escribinos por WhatsApp con tu oferta y te respondemos. También en info.harasps@gmail.com o al 11 3944-6942.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de PS Capitán">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Conthargos</div>
+<div class="c2" style="grid-row:2 / 4">Converter I</div>
+<div class="c3" style="grid-row:2">Contender</div>
+<div class="c3" style="grid-row:3">Fontirell</div>
+<div class="c2" style="grid-row:4 / 6">Cajandra Z</div>
+<div class="c3" style="grid-row:4">Cart Hago</div>
+<div class="c3" style="grid-row:5">Jalanda</div>
+<div class="c1" style="grid-row:6 / 10">PS Cornetina</div>
+<div class="c2" style="grid-row:6 / 8">Cornet Obolensky</div>
+<div class="c3" style="grid-row:6">Clinton</div>
+<div class="c3" style="grid-row:7">Rabanna V. Clost</div>
+<div class="c2" style="grid-row:8 / 10">Dos Lunas Lambada</div>
+<div class="c3" style="grid-row:8">Kannan</div>
+<div class="c3" style="grid-row:9">Be Eme Fantastica</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="ficha" id="d-chacal" aria-labelledby="d-chacal-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Chakal">
+        <li><img src="img/chacal-1.jpg" width="900" height="1125" alt="PS Chakal, potrillo alazán, mirando a cámara junto a su madre" loading="lazy"></li>
+        <li><img src="img/chacal-2.jpg" width="900" height="1125" alt="PS Chakal de frente, con la lista blanca y la cola al viento" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-chacal-h"><span>PS</span> Chakal</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Macho</dd></div>
+        <div><dt>Nacimiento</dt><dd>11/11/2026</dd></div>
+      </dl>
+      <p>El primer potrillo de la camada 2027. Su padre es Chac Fly PS y su madre, Dos Lunas Lambada, por Kannan. Video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Chac Fly PS</strong><small>por Chacco-Blue</small></div>
+        <div><span class="lbl">Madre</span><strong>Dos Lunas Lambada</strong><small>por Kannan</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="PS Chakal">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de PS Chakal">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Chac Fly PS</div>
+<div class="c2" style="grid-row:2 / 4">Chacco-Blue</div>
+<div class="c3" style="grid-row:2">Chambertin</div>
+<div class="c3" style="grid-row:3">Contara</div>
+<div class="c2" style="grid-row:4 / 6">Shentara</div>
+<div class="c3" style="grid-row:4">Sir Shutterfly</div>
+<div class="c3" style="grid-row:5">Centara</div>
+<div class="c1" style="grid-row:6 / 10">Dos Lunas Lambada</div>
+<div class="c2" style="grid-row:6 / 8">Kannan</div>
+<div class="c3" style="grid-row:6">Voltaire</div>
+<div class="c3" style="grid-row:7">Cemeta</div>
+<div class="c2" style="grid-row:8 / 10">Be Eme Fantastica</div>
+<div class="c3" style="grid-row:8">Rye Grass Shaky</div>
+<div class="c3" style="grid-row:9">Rye Grass Fey</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="ficha" id="d-p27-1" aria-labelledby="d-p27-1-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-1-h"><span>PS</span> Baronesa</h3>
+      <dl class="meta"><div><dt>Sexo</dt><dd>Hembra</dd></div></dl>
+      <p>Su padre es El Barone 111 Z y su madre, C.P. Cintra. Fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>El Barone 111 Z</strong><small>por Emerald van&#x27;t Ruytershof</small></div>
+        <div><span class="lbl">Madre</span><strong>C.P. Cintra</strong><small>por Canturo</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="PS Baronesa">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de El Barone 111 Z × C.P. Cintra">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">El Barone 111 Z</div>
+<div class="c2" style="grid-row:2 / 4">Emerald van&#x27;t Ruytershof</div>
+<div class="c3" style="grid-row:2">Diamant de Semilly</div>
+<div class="c3" style="grid-row:3">Carthina Z</div>
+<div class="c2" style="grid-row:4 / 6">Naktibro</div>
+<div class="c3" style="grid-row:4">Libero H</div>
+<div class="c3" style="grid-row:5">Fanakta</div>
+<div class="c1" style="grid-row:6 / 10">C.P. Cintra</div>
+<div class="c2" style="grid-row:6 / 8">Canturo</div>
+<div class="c3" style="grid-row:6">Cantus</div>
+<div class="c3" style="grid-row:7">Fara</div>
+<div class="c2" style="grid-row:8 / 10">Corvet Latina</div>
+<div class="c3" style="grid-row:8">L&#x27;Arc de Triomphe</div>
+<div class="c3" style="grid-row:9">Remonta Hacendosa II</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-3" aria-labelledby="d-p27-3-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-3-h">Nombre a definir</h3>
+      <p>Su padre es Halifax van het Kluizebos y su madre, PS Tomasa. Nombre, fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Halifax van het Kluizebos</strong><small>por Heartbreaker</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Tomasa</strong><small>por Adagio de Talma</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="Potrillo de Halifax van het Kluizebos × PS Tomasa">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Halifax van het Kluizebos × PS Tomasa">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Halifax van het Kluizebos</div>
+<div class="c2" style="grid-row:2 / 4">Heartbreaker</div>
+<div class="c3" style="grid-row:2">Nimmerdor</div>
+<div class="c3" style="grid-row:3">Bacarole</div>
+<div class="c2" style="grid-row:4 / 6">Mom&#x27;s Dalida vd Heffinck</div>
+<div class="c3" style="grid-row:4">Fetiche du Pas</div>
+<div class="c3" style="grid-row:5">Ovanna van de Heffinck</div>
+<div class="c1" style="grid-row:6 / 10">PS Tomasa</div>
+<div class="c2" style="grid-row:6 / 8">Adagio de Talma</div>
+<div class="c3" style="grid-row:6">Lamm de Fetan</div>
+<div class="c3" style="grid-row:7">Pepite de Talma</div>
+<div class="c2" style="grid-row:8 / 10">Lara Z</div>
+<div class="c3" style="grid-row:8">L&#x27;Arc de Triomphe</div>
+<div class="c3" style="grid-row:9">Ziona M</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-4" aria-labelledby="d-p27-4-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-4-h">Nombre a definir</h3>
+      <p>Su padre es Chacoon Blue y su madre, Gama Lallana. Nombre, fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Chacoon Blue</strong><small>por Chacco-Blue</small></div>
+        <div><span class="lbl">Madre</span><strong>Gama Lallana</strong><small>por L&#x27;Arc de Triomphe</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="Potrillo de Chacoon Blue × Gama Lallana">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Chacoon Blue × Gama Lallana">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Chacoon Blue</div>
+<div class="c2" style="grid-row:2 / 4">Chacco-Blue</div>
+<div class="c3" style="grid-row:2">Chambertin</div>
+<div class="c3" style="grid-row:3">Contara</div>
+<div class="c2" style="grid-row:4 / 6">Cindina</div>
+<div class="c3" style="grid-row:4">Cartoon</div>
+<div class="c3" style="grid-row:5">Widina II</div>
+<div class="c1" style="grid-row:6 / 10">Gama Lallana</div>
+<div class="c2" style="grid-row:6 / 8">L&#x27;Arc de Triomphe</div>
+<div class="c3" style="grid-row:6">Landor S</div>
+<div class="c3" style="grid-row:7">Praeludium</div>
+<div class="c2" style="grid-row:8 / 10">Gama Sevillana</div>
+<div class="c3" style="grid-row:8">Sandro Z</div>
+<div class="c3" style="grid-row:9">Almgad Z</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-5" aria-labelledby="d-p27-5-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-5-h"><span>PS</span> Bacardi</h3>
+      <dl class="meta"><div><dt>Sexo</dt><dd>Macho</dd></div></dl>
+      <p>Su padre es El Barone 111 Z y su madre, La Marianita Bachelen. Fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>El Barone 111 Z</strong><small>por Emerald van&#x27;t Ruytershof</small></div>
+        <div><span class="lbl">Madre</span><strong>La Marianita Bachelen</strong><small>por Balou du Rouet</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="PS Bacardi">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de El Barone 111 Z × La Marianita Bachelen">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">El Barone 111 Z</div>
+<div class="c2" style="grid-row:2 / 4">Emerald van&#x27;t Ruytershof</div>
+<div class="c3" style="grid-row:2">Diamant de Semilly</div>
+<div class="c3" style="grid-row:3">Carthina Z</div>
+<div class="c2" style="grid-row:4 / 6">Naktibro</div>
+<div class="c3" style="grid-row:4">Libero H</div>
+<div class="c3" style="grid-row:5">Fanakta</div>
+<div class="c1" style="grid-row:6 / 10">La Marianita Bachelen</div>
+<div class="c2" style="grid-row:6 / 8">Balou du Rouet</div>
+<div class="c3" style="grid-row:6">Baloubet du Rouet</div>
+<div class="c3" style="grid-row:7">Georgia</div>
+<div class="c2" style="grid-row:8 / 10">Gama Chelan</div>
+<div class="c3" style="grid-row:8">Chester Z</div>
+<div class="c3" style="grid-row:9">Gama Sevillana</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-6" aria-labelledby="d-p27-6-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-6-h">Nombre a definir</h3>
+      <p>Su padre es Aganix du Seigneur y su madre, Las Vizcachas Cortona. Nombre, fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Aganix du Seigneur</strong><small>por Ogano Sitte</small></div>
+        <div><span class="lbl">Madre</span><strong>Las Vizcachas Cortona</strong><small>por Conthargos</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="Potrillo de Aganix du Seigneur × Las Vizcachas Cortona">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Aganix du Seigneur × Las Vizcachas Cortona">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Aganix du Seigneur</div>
+<div class="c2" style="grid-row:2 / 4">Ogano Sitte</div>
+<div class="c3" style="grid-row:2">Darco</div>
+<div class="c3" style="grid-row:3">Jalta Sitte</div>
+<div class="c2" style="grid-row:4 / 6">Cadix du Seigneur Z</div>
+<div class="c3" style="grid-row:4">Chelano Z</div>
+<div class="c3" style="grid-row:5">Atlanta Sitte Z</div>
+<div class="c1" style="grid-row:6 / 10">Las Vizcachas Cortona</div>
+<div class="c2" style="grid-row:6 / 8">Conthargos</div>
+<div class="c3" style="grid-row:6">Converter</div>
+<div class="c3" style="grid-row:7">Cajandra Z</div>
+<div class="c2" style="grid-row:8 / 10">Las Vizcachas Crazia</div>
+<div class="c3" style="grid-row:8">Christian</div>
+<div class="c3" style="grid-row:9">Clarita</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-7" aria-labelledby="d-p27-7-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-7-h">Nombre a definir</h3>
+      <p>Su padre es Dominator 2000 Z y su madre, PS Cornetina. Nombre, fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Dominator 2000 Z</strong><small>por Diamant de Semilly</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Cornetina</strong><small>por Cornet Obolensky</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="Potrillo de Dominator 2000 Z × PS Cornetina">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Dominator 2000 Z × PS Cornetina">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Dominator 2000 Z</div>
+<div class="c2" style="grid-row:2 / 4">Diamant de Semilly</div>
+<div class="c3" style="grid-row:2">Le Tot de Semilly</div>
+<div class="c3" style="grid-row:3">Venise des Cresles</div>
+<div class="c2" style="grid-row:4 / 6">Cephale 2000</div>
+<div class="c3" style="grid-row:4">Cassini I</div>
+<div class="c3" style="grid-row:5">Nephale</div>
+<div class="c1" style="grid-row:6 / 10">PS Cornetina</div>
+<div class="c2" style="grid-row:6 / 8">Cornet Obolensky</div>
+<div class="c3" style="grid-row:6">Clinton</div>
+<div class="c3" style="grid-row:7">Rabanna van Oostersveld</div>
+<div class="c2" style="grid-row:8 / 10">Dos Lunas Lambada</div>
+<div class="c3" style="grid-row:8">Kannan</div>
+<div class="c3" style="grid-row:9">Be Eme Fantastica</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-8" aria-labelledby="d-p27-8-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-8-h"><span>PS</span> Hannah</h3>
+      <dl class="meta"><div><dt>Sexo</dt><dd>Hembra</dd></div></dl>
+      <p>Su padre es Halifax van het Kluizebos y su madre, PS Emilia. Fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Halifax van het Kluizebos</strong><small>por Heartbreaker</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Emilia</strong><small>por Emerald van&#x27;t Ruytershof</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="PS Hannah">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Halifax van het Kluizebos × PS Emilia">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Halifax van het Kluizebos</div>
+<div class="c2" style="grid-row:2 / 4">Heartbreaker</div>
+<div class="c3" style="grid-row:2">Nimmerdor</div>
+<div class="c3" style="grid-row:3">Bacarole</div>
+<div class="c2" style="grid-row:4 / 6">Mom&#x27;s Dalida vd Heffinck</div>
+<div class="c3" style="grid-row:4">Fetiche du Pas</div>
+<div class="c3" style="grid-row:5">Ovanna van de Heffinck</div>
+<div class="c1" style="grid-row:6 / 10">PS Emilia</div>
+<div class="c2" style="grid-row:6 / 8">Emerald van&#x27;t Ruytershof</div>
+<div class="c3" style="grid-row:6">Diamant de Semilly</div>
+<div class="c3" style="grid-row:7">Carthina Z</div>
+<div class="c2" style="grid-row:8 / 10">Corvet Quantina</div>
+<div class="c3" style="grid-row:8">Quantum</div>
+<div class="c3" style="grid-row:9">Remonta Esmeralda</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-9" aria-labelledby="d-p27-9-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-9-h"><span>PS</span> Penny Lane</h3>
+      <dl class="meta"><div><dt>Sexo</dt><dd>Hembra</dd></div></dl>
+      <p>Su padre es Pegase van&#x27;t Ruytershof y su madre, PS Emilia. Fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Pegase van&#x27;t Ruytershof</strong><small>por Comme il Faut</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Emilia</strong><small>por Emerald van&#x27;t Ruytershof</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="PS Penny Lane">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Pegase van&#x27;t Ruytershof × PS Emilia">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Pegase van&#x27;t Ruytershof</div>
+<div class="c2" style="grid-row:2 / 4">Comme il Faut</div>
+<div class="c3" style="grid-row:2">Cornet Obolensky</div>
+<div class="c3" style="grid-row:3">Ratinaz</div>
+<div class="c2" style="grid-row:4 / 6">Gianthina van&#x27;t Ruytershof</div>
+<div class="c3" style="grid-row:4">Cartani</div>
+<div class="c3" style="grid-row:5">Diamanthina van&#x27;t Ruytershof</div>
+<div class="c1" style="grid-row:6 / 10">PS Emilia</div>
+<div class="c2" style="grid-row:6 / 8">Emerald van&#x27;t Ruytershof</div>
+<div class="c3" style="grid-row:6">Diamant de Semilly</div>
+<div class="c3" style="grid-row:7">Carthina Z</div>
+<div class="c2" style="grid-row:8 / 10">Corvet Quantina</div>
+<div class="c3" style="grid-row:8">Quantum</div>
+<div class="c3" style="grid-row:9">Remonta Esmeralda</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-p27-10" aria-labelledby="d-p27-10-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><div class="ph ph--big"><b>PS</b><i>Foto próximamente</i></div></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2027</p>
+      <h3 id="d-p27-10-h">Nombre a definir</h3>
+      <p>Su padre es Chacoon Blue y su madre, Corvet Quantina. Nombre, fotos y video, muy pronto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Chacoon Blue</strong><small>por Chacco-Blue</small></div>
+        <div><span class="lbl">Madre</span><strong>Corvet Quantina</strong><small>por Quantum</small></div>
+      </div>
+      <p class="ofertar"><button type="button" class="ofertar__btn" data-offer="Potrillo de Chacoon Blue × Corvet Quantina">Enviar oferta</button><span>Tu oferta es privada. Haras PS te responde por mail en las próximas horas.</span></p>
+      <p class="eyebrow">Pedigrí</p>
+      <div class="ped" role="group" aria-label="Pedigrí de Potrillo de Chacoon Blue × Corvet Quantina">
+<div class="h h1">Padres</div><div class="h h2">Abuelos</div><div class="h h3">Bisabuelos</div>
+<div class="c1" style="grid-row:2 / 6">Chacoon Blue</div>
+<div class="c2" style="grid-row:2 / 4">Chacco-Blue</div>
+<div class="c3" style="grid-row:2">Chambertin</div>
+<div class="c3" style="grid-row:3">Contara</div>
+<div class="c2" style="grid-row:4 / 6">Cindina</div>
+<div class="c3" style="grid-row:4">Cartoon</div>
+<div class="c3" style="grid-row:5">Widina II</div>
+<div class="c1" style="grid-row:6 / 10">Corvet Quantina</div>
+<div class="c2" style="grid-row:6 / 8">Quantum</div>
+<div class="c3" style="grid-row:6">Quidam de Revel</div>
+<div class="c3" style="grid-row:7">Ulla V</div>
+<div class="c2" style="grid-row:8 / 10">Remonta Esmeralda</div>
+<div class="c3" style="grid-row:8">Remonta Rotundo</div>
+<div class="c3" style="grid-row:9">Remonta Joya</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="ficha ofr" id="d-oferta" aria-labelledby="d-oferta-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ofr__body">
+    <form id="f-oferta" novalidate>
+      <p class="eyebrow">Oferta privada</p>
+      <h3 id="d-oferta-h">Enviar oferta</h3>
+      <p class="ofr__for">Por: <strong id="ofr-name"></strong></p>
+      <p class="ofr__note">Tu oferta es confidencial: no se publica ni la ve nadie más. Haras PS la evalúa y te responde por mail. Enviarla no obliga a ninguna de las partes.</p>
+      <label>Tu oferta (US$)<input name="monto" inputmode="numeric" autocomplete="off" required placeholder="Ej. 8000"></label>
+      <label>Nombre y apellido<input name="nombre" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Teléfono / WhatsApp<input name="telefono" type="tel" autocomplete="tel" required></label>
+      <label>Mensaje (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+      <input class="ofr__hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="ofr__err" id="ofr-err" role="alert" hidden></p>
+      <button type="submit" class="ofertar__btn" id="ofr-send">Enviar oferta</button>
+    </form>
+    <div id="ofr-ok" hidden>
+      <p class="eyebrow">Oferta enviada</p>
+      <h3>¡Gracias!</h3>
+      <p>Recibimos tu oferta por <strong id="ofr-ok-name"></strong>. Será evaluada y te respondemos por mail en las próximas horas.</p>
+      <button type="button" class="ofertar__btn" data-close2>Cerrar</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var head = document.getElementById('sitehead');
+  function sc() { head.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', sc, { passive: true }); sc();
+
+  /* remate: edit here when the date is confirmed. day: null = fecha a confirmar */
+  var REMATE = { year: 2027, month: 4, day: null, hour: 20 };
+  (function () {
+    var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var now = new Date();
+    var y = REMATE.year, m = REMATE.month - 1;
+    var target = REMATE.day ? new Date(y, m, REMATE.day, REMATE.hour || 0, 0, 0) : new Date(y, m, 1, 0, 0, 0);
+    var el = function (id) { return document.getElementById(id); };
+    var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    el('r-mes').textContent = meses[m];
+    el('cal-title').textContent = cap(meses[m]) + ' ' + y;
+    var ms = target - now, days = Math.ceil(ms / 86400000);
+    var d = el('r-dias'), lab = el('r-label'), state = el('cal-state'), prox = el('r-prox'), note = el('cal-note');
+    if (REMATE.day) {
+      prox.textContent = REMATE.day + ' de ' + meses[m] + ' de ' + y + ', ' + (REMATE.hour || 20) + ' h, en vivo';
+      state.textContent = 'en vivo con pre-ofertas';
+      if (ms > 0) { d.textContent = days; lab.textContent = days === 1 ? 'día para el próximo remate' : 'días para el próximo remate'; note.textContent = 'Quedan ' + days + ' ' + (days === 1 ? 'día' : 'días') + '.'; }
+      else { d.textContent = '0'; lab.textContent = 'remate realizado'; note.textContent = 'La fecha del próximo remate se publica pronto.'; }
+    } else if (ms > 0) {
+      d.textContent = days; lab.textContent = days === 1 ? 'día para que empiece ' + meses[m] : 'días para que empiece ' + meses[m];
+      note.textContent = 'La fecha exacta se confirma más adelante; el calendario la marcará apenas se defina.';
+    } else { d.textContent = '–'; lab.textContent = 'fecha a confirmar'; }
+    /* grid, week starts Monday */
+    var grid = el('cal-grid'), dow = ['lun','mar','mié','jue','vie','sáb','dom'];
+    dow.forEach(function (n) { var li = document.createElement('li'); li.className = 'dow'; li.textContent = n; grid.appendChild(li); });
+    var first = (new Date(y, m, 1).getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate();
+    for (var i = 0; i < first; i++) grid.appendChild(document.createElement('li'));
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    for (var k = 1; k <= nd; k++) {
+      var li = document.createElement('li'), dt = new Date(y, m, k);
+      li.className = 'd' + (dt < today ? ' past' : '') + (+dt === +today ? ' today' : '') + (REMATE.day === k ? ' event' : '');
+      li.textContent = k; grid.appendChild(li);
+    }
+  })();
+
+  /* album */
+  (function () {
+    var tr = document.getElementById('album-track'); if (!tr) return;
+    var prev = document.getElementById('album-prev'), next = document.getElementById('album-next'), cnt = document.getElementById('album-count');
+    var items = tr.children;
+    function idx() { var x = tr.scrollLeft + 4, k = 0; for (var i = 0; i < items.length; i++) { if (items[i].offsetLeft - tr.offsetLeft <= x) k = i; } return k; }
+    function upd() {
+      var atEnd = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+      var k = atEnd ? items.length - 1 : idx();
+      cnt.textContent = (k + 1) + ' / ' + items.length;
+      prev.disabled = tr.scrollLeft <= 4; next.disabled = atEnd;
+    }
+    function go(d) { var k = Math.max(0, Math.min(items.length - 1, idx() + d)); tr.scrollTo({ left: items[k].offsetLeft - tr.offsetLeft, behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    tr.addEventListener('scroll', upd, { passive: true });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    window.addEventListener('resize', upd); upd();
+  })();
+
+  /* carrusel de fichas */
+  document.querySelectorAll('.dcar').forEach(function (c) {
+    var t = c.querySelector('.dcar__track'), n = t.children.length, cnt = c.querySelector('.dcar__count');
+    function cur() { return Math.round(t.scrollLeft / t.clientWidth); }
+    function upd() { cnt.textContent = (cur() + 1) + ' / ' + n; }
+    function go(d) { t.scrollTo({ left: Math.max(0, Math.min(n - 1, cur() + d)) * t.clientWidth, behavior: 'smooth' }); }
+    c.querySelector('.dcar__prev').addEventListener('click', function () { go(-1); });
+    c.querySelector('.dcar__next').addEventListener('click', function () { go(1); });
+    t.addEventListener('scroll', upd, { passive: true });
+  });
+
+  /* fichas */
+  document.querySelectorAll('[data-open]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.getAttribute('data-open'));
+      if (d && d.showModal) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+    });
+  });
+  document.querySelectorAll('dialog.ficha').forEach(function (d) {
+    function stop() { d.querySelectorAll('video').forEach(function (v) { try { v.pause(); } catch (e) {} }); }
+    d.addEventListener('close', stop);
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.querySelector('[data-close]').addEventListener('click', function () { d.close(); });
+  });
+
+
+  /* ofertas privadas */
+  (function () {
+    var dlg = document.getElementById('d-oferta'); if (!dlg) return;
+    var form = document.getElementById('f-oferta'), ok = document.getElementById('ofr-ok'), err = document.getElementById('ofr-err'), send = document.getElementById('ofr-send');
+    var current = '';
+    document.querySelectorAll('[data-offer]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        current = b.getAttribute('data-offer');
+        document.getElementById('ofr-name').textContent = current;
+        form.hidden = false; ok.hidden = true; err.hidden = true; send.disabled = false; send.textContent = 'Enviar oferta';
+        try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+      });
+    });
+    dlg.querySelector('[data-close2]').addEventListener('click', function () { dlg.close(); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var f = form.elements, monto = String(f.monto.value).replace(/[^0-9]/g, '');
+      var msg = '';
+      if (!monto || +monto < 1) msg = 'Ingresá el monto de tu oferta en dólares.';
+      else if (f.nombre.value.trim().length < 3) msg = 'Ingresá tu nombre y apellido.';
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) msg = 'Revisá tu email.';
+      else if (f.telefono.value.replace(/[^0-9]/g, '').length < 8) msg = 'Revisá tu teléfono.';
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      send.disabled = true; send.textContent = 'Enviando…';
+      fetch('/.netlify/functions/oferta', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ potrillo: current, monto: +monto, nombre: f.nombre.value.trim(), email: f.email.value.trim(), telefono: f.telefono.value.trim(), mensaje: f.mensaje.value.trim(), web: f.web.value })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'error'); return j; }); })
+      .then(function () { document.getElementById('ofr-ok-name').textContent = current; form.hidden = true; ok.hidden = false; form.reset(); })
+      .catch(function (x) { err.textContent = (x && x.message && x.message !== 'error' && x.message !== 'Failed to fetch') ? x.message : 'No pudimos enviar tu oferta. Probá de nuevo o escribinos a info.harasps@gmail.com.'; err.hidden = false; send.disabled = false; send.textContent = 'Enviar oferta'; });
+    });
+  })();
+
+  /* copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy'), label = b.getAttribute('data-label') || 'Copiar';
+      function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = label; }, 1600); }
+      function fallback() {
+        var el = document.getElementById(b.getAttribute('data-target'));
+        if (el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+        done('Seleccionado');
+      }
+      try { navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, fallback); } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
+
+</body></html>
