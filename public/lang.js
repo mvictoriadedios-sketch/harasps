@@ -221,10 +221,12 @@
 "Potrillos · Haras PS": "Foals · Haras PS",
 "Nuestra cría · Haras PS": "Our breeding · Haras PS"
 };
+  Object.assign(DICT, {"Destete": "Weanling", "1 año": "1 year", "2 años": "2 years", "Alzada": "Height", "Remate de noviembre 2026": "November 2026 auction", "Primer remate 2026": "First 2026 auction", "Los ejemplares de la Selección 2026, vendidos en nuestros dos remates del año.": "The horses of the 2026 Selection, sold at our two auctions of the year."});
   var MES = { enero: 'January', febrero: 'February', marzo: 'March', abril: 'April', mayo: 'May', junio: 'June', julio: 'July', agosto: 'August', septiembre: 'September', octubre: 'October', noviembre: 'November', diciembre: 'December' };
   function mes(s) { return MES[s.toLowerCase()] || s; }
   var RULES = [
     [/^\(abuelo materno: (.+)\)$/, function (m) { return '(maternal grandsire: ' + m[1] + ')'; }],
+    [/^Selección 2026 · Lote (\d+)$/, function (m) { return '2026 Selection · Lot ' + m[1]; }],
     [/^por (.+)$/, function (m) { return 'by ' + m[1]; }],
     [/^Pedigree de Potrillo de (.+)$/, function (m) { return 'Pedigree of foal by ' + m[1]; }],
     [/^Pedigree de (.+)$/, function (m) { return 'Pedigree of ' + m[1]; }],

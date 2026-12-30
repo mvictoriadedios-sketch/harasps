@@ -477,8 +477,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .unite .btn--solid { background: var(--green-900); color: #fff; border-color: var(--green-900); }
 .unite .btn--solid:hover { background: var(--green-800); }
 .album__track video { display: block; height: 100%; width: 100%; object-fit: cover; background: #000; }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <style>
@@ -486,8 +484,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .ficha__nav button { padding: 0.4rem 0.8rem; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-900); background: var(--sage); border: 1px solid var(--sage); cursor: pointer; }
 .ficha__nav button:hover { background: #cbd7b2; }
 @media (max-width: 520px) { .ficha__nav button { padding: 0.4rem 0.6rem; font-size: .62rem; letter-spacing: .08em; } }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <style>
 .contact__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -588,7 +584,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-chacal" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/chacal.jpg" width="598" height="854" alt="PS Chakal, potrillo alazán con lista blanca" loading="lazy">
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chakal</span>
       <span class="pcard__ped">Chac Fly PS × Dos Lunas Lambada (Kannan)</span>
@@ -599,7 +595,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-1" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Baronesa</span>
       <span class="pcard__ped">El Barone 111 Z × G.P. Cintra (Canturo)</span>
@@ -610,7 +606,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-3" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Harlem</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Tomasa (Adagio de Talma)</span>
@@ -621,7 +617,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-4" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Charles</span>
       <span class="pcard__ped">Chacoon Blue × Gama Lallana (L&#x27;Arc de Triomphe)</span>
@@ -632,7 +628,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-5" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Bacardi</span>
       <span class="pcard__ped">El Barone 111 Z × La Marianita Bachelen (Balou du Rouet)</span>
@@ -643,7 +639,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-6" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Agostino</span>
       <span class="pcard__ped">Aganix du Seigneur × Las Vizcachas Cortona (Conthargos)</span>
@@ -665,7 +661,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-8" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Hannah</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Emilia (Emerald van&#x27;t Ruytershof)</span>
@@ -676,7 +672,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-9" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Penny Lane</span>
       <span class="pcard__ped">Pegase van&#x27;t Ruytershof × PS Emilia (Emerald van&#x27;t Ruytershof)</span>
@@ -687,7 +683,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-10" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chaqueño</span>
       <span class="pcard__ped">Chacoon Blue × Corvet Quantina (Quantum)</span>

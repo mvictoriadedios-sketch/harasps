@@ -262,6 +262,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; text-wrap
 .dcar__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .dcar__track::-webkit-scrollbar { display: none; }
 .dcar__track li { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+.prev__sub { margin: 2.25rem 0 1.25rem; }
 .ficha__media img.wide { object-fit: contain; }
 .dcar__ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; }
 .dcar .album__btn { color: var(--green-900); border-color: var(--green-900); }
@@ -468,8 +469,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .tgrid--dev .tcard h4, .tgrid--dev .tcard h4 span { color: #fff; }
 .tgrid--dev .tcard h4 span { color: var(--sage); }
 .band__q { font-size: clamp(2.1rem, 4.6vw, 4.2rem); max-width: 11ch; }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 <style>
@@ -484,8 +483,6 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .subpage__more p { margin: 0; max-width: 46ch; color: rgba(255,255,255,.8); }
 .btn--more { display: inline-block; }
 .more-link { display: inline-block; margin-top: 2rem; }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <style>
 .camada--prev { margin-top: clamp(4rem, 8vw, 6.5rem) !important; padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-on-green); }
@@ -493,16 +490,12 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .camada__head--prev h2 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1; margin: .7rem 0 0; font-weight: 500; letter-spacing: -.01em; }
 .camada__head--prev h2 em { font-style: italic; font-weight: 400; color: var(--sage); }
 .prev__note { margin: 0; max-width: 34ch; font-size: .95rem; color: rgba(255,255,255,.78); }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <style>
 .ficha__nav { position: sticky; top: 0; float: left; z-index: 2; margin: 0.75rem 0 0 0.75rem; display: flex; gap: .4rem; }
 .ficha__nav button { padding: 0.4rem 0.8rem; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--green-900); background: var(--sage); border: 1px solid var(--sage); cursor: pointer; }
 .ficha__nav button:hover { background: #cbd7b2; }
 @media (max-width: 520px) { .ficha__nav button { padding: 0.4rem 0.6rem; font-size: .62rem; letter-spacing: .08em; } }
-.ficha__nav button[data-share] { background: transparent; color: var(--green-900); border-color: var(--green-900); }
-.ficha__nav button[data-share]:hover { background: rgba(0,51,33,.08); }
 </style>
 <style>
 .contact__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -569,7 +562,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-chacal" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/chacal.jpg" width="598" height="854" alt="PS Chakal, potrillo alazán con lista blanca" loading="lazy">
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chakal</span>
       <span class="pcard__ped">Chac Fly PS × Dos Lunas Lambada (Kannan)</span>
@@ -580,7 +573,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-1" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Baronesa</span>
       <span class="pcard__ped">El Barone 111 Z × G.P. Cintra (Canturo)</span>
@@ -591,7 +584,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-3" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Harlem</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Tomasa (Adagio de Talma)</span>
@@ -602,7 +595,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-4" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Charles</span>
       <span class="pcard__ped">Chacoon Blue × Gama Lallana (L&#x27;Arc de Triomphe)</span>
@@ -613,7 +606,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-5" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Bacardi</span>
       <span class="pcard__ped">El Barone 111 Z × La Marianita Bachelen (Balou du Rouet)</span>
@@ -624,7 +617,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-6" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Agostino</span>
       <span class="pcard__ped">Aganix du Seigneur × Las Vizcachas Cortona (Conthargos)</span>
@@ -646,7 +639,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-8" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Hannah</span>
       <span class="pcard__ped">Halifax van het Kluizebos × PS Emilia (Emerald van&#x27;t Ruytershof)</span>
@@ -657,7 +650,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-9" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Penny Lane</span>
       <span class="pcard__ped">Pegase van&#x27;t Ruytershof × PS Emilia (Emerald van&#x27;t Ruytershof)</span>
@@ -668,7 +661,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-p27-10" aria-haspopup="dialog">
     <span class="pcard__img pcard__img--ph" role="img" aria-label="Foto próximamente"><span class="ph"><b>PS</b><i>Foto próximamente</i></span>
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">Destete</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Chaqueño</span>
       <span class="pcard__ped">Chacoon Blue × Corvet Quantina (Quantum)</span>
@@ -681,13 +674,14 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
     <div class="camada camada--prev" id="anteriores">
       <div class="camada__head camada__head--prev">
         <div><p class="eyebrow">Camadas anteriores</p><h2>Selección <em>2026</em></h2></div>
-        <p class="prev__note">Los potrillos de la Selección 2026, vendidos en el remate del 11 de noviembre.</p>
+        <p class="prev__note">Los ejemplares de la Selección 2026, vendidos en nuestros dos remates del año.</p>
       </div>
+      <p class="eyebrow prev__sub">Remate de noviembre 2026</p>
       <ul class="pgrid">
 <li>
   <button type="button" class="pcard" data-open="d-euphoria" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/euphoria.jpg" width="598" height="854" alt="PS Euphoria, potranca alazana con lista blanca y cabezal de cuero" loading="lazy">
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">1 año</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Euphoria</span>
       <span class="pcard__ped">Ermitage Kalone × PS Chloe (Con Air)</span>
@@ -698,7 +692,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-katana" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/katana.jpg" width="598" height="854" alt="PS Katana, potranca castaña con cabezal de cuero y cadena dorada" loading="lazy">
-      <span class="chips"><span class="chip chip--a">Hembra</span></span></span>
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">1 año</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Katana</span>
       <span class="pcard__ped">Kannan × Las Vizcachas Cortona (Conthargos)</span>
@@ -709,10 +703,79 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 <li>
   <button type="button" class="pcard" data-open="d-capitan" aria-haspopup="dialog">
     <span class="pcard__img"><img src="img/capitan.jpg" width="598" height="854" alt="PS Capitán, potrillo castaño con estrella en la frente y cadena dorada" loading="lazy">
-      <span class="chips"><span class="chip chip--a">Macho</span></span></span>
+      <span class="chips"><span class="chip chip--a">Macho</span><span class="chip">1 año</span></span></span>
     <span class="pcard__txt">
       <span class="pcard__name"><span>PS</span> Capitán</span>
       <span class="pcard__ped">Conthargos × PS Cornetina (Cornet Obolensky)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+      </ul>
+      <p class="eyebrow prev__sub">Primer remate 2026</p>
+      <ul class="pgrid">
+<li>
+  <button type="button" class="pcard" data-open="d-coralina" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/coralina.jpg" width="598" height="854" alt="PS Coralina, potranca castaña oscura" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Coralina</span>
+      <span class="pcard__ped">Conthargos × G.P. Cintra (Canturo)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-complice" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/complice.jpg" width="598" height="854" alt="PS Cómplice, potranca castaña oscura" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Cómplice</span>
+      <span class="pcard__ped">Conthargos × PS Tomasa (Adagio de Talma)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-edwina" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/edwina.jpg" width="598" height="854" alt="PS Edwina, potranca alazana" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Edwina</span>
+      <span class="pcard__ped">Emerald van’t Ruytershof × Diana (Diarado)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-chamame" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/chamame.jpg" width="598" height="854" alt="PS Chamamé, potranca alazana con lista blanca" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">Destete</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Chamamé</span>
+      <span class="pcard__ped">Chacothage Blue PS × Corvet Choli (Henry Jota Challenger)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-chacarera" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/chacarera.jpg" width="598" height="854" alt="PS Chacarera, potranca castaña" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">2 años</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Chacarera</span>
+      <span class="pcard__ped">Conte Bellini × Corvet Choli (Henry Jota Challenger)</span>
+      <span class="pcard__cta">Ver más</span>
+    </span>
+  </button>
+</li>
+<li>
+  <button type="button" class="pcard" data-open="d-chania" aria-haspopup="dialog">
+    <span class="pcard__img"><img src="img/chania.jpg" width="598" height="854" alt="PS Chania, potranca bayo claro" loading="lazy">
+      <span class="chips"><span class="chip chip--a">Hembra</span><span class="chip">2 años</span></span></span>
+    <span class="pcard__txt">
+      <span class="pcard__name"><span>PS</span> Chania</span>
+      <span class="pcard__ped">Chacoon Blue × CT Chanel (Henry Jota Challenger)</span>
       <span class="pcard__cta">Ver más</span>
     </span>
   </button>
@@ -1258,6 +1321,164 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   </div>
 </dialog>
 
+<dialog class="ficha" id="d-coralina" aria-labelledby="d-coralina-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Coralina">
+        <li><img src="img/coralina.jpg" width="598" height="854" alt="PS Coralina, potranca castaña oscura" loading="lazy"></li>
+        <li><img src="img/coralina-2.jpg" class="wide" width="1600" height="1069" alt="PS Coralina, de perfil en el parque" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 2</p>
+      <h3 id="d-coralina-h"><span>PS</span> Coralina</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>Destete</dd></div>
+      </dl>
+      <p>Hija de Conthargos, padrillo internacional con producción de caballos compitiendo en pruebas de 1.50 m y 1.60 m, que transmite potencia, energía y capacidad de salto. Desciende de Converter y Carthago Z, dos de las líneas más influyentes del salto moderno.</p>
+      <p>Por línea materna, su madre G.P. Cintra (Canturo) aporta calidad, técnica y equilibrio. Canturo, padrillo olímpico, es reconocido por producir caballos competitivos a nivel internacional. En su línea baja se destaca L’Arc de Triomphe, que refuerza potencia, alcance y proyección deportiva.</p>
+      <p>PS Coralina es una potranca con buena presencia, equilibrio y condiciones naturales, resultado de un cruce de sangres sólido y orientado al deporte.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Conthargos</strong><small>por Converter I</small></div>
+        <div><span class="lbl">Madre</span><strong>G.P. Cintra</strong><small>(abuelo materno: Canturo)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-complice" aria-labelledby="d-complice-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Cómplice">
+        <li><img src="img/complice.jpg" width="598" height="854" alt="PS Cómplice, potranca castaña oscura" loading="lazy"></li>
+        <li><img src="img/complice-2.jpg" class="wide" width="652" height="436" alt="PS Cómplice, retrato" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 3</p>
+      <h3 id="d-complice-h"><span>PS</span> Cómplice</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>Destete</dd></div>
+      </dl>
+      <p>Hija de Conthargos, padrillo internacional con producción de caballos compitiendo en pruebas de 1.50 m y 1.60 m, que transmite potencia, energía y capacidad de salto. Desciende de Converter y Carthago Z, dos de las líneas más influyentes del salto moderno.</p>
+      <p>Por línea materna, su madre PS Tomasa (Adagio de Talma) aporta técnica, calidad y equilibrio. Adagio de Talma, de origen francés, suma sangre moderna orientada al deporte, con tamaño, buen manejo y carácter.</p>
+      <p>En su línea baja se destaca L’Arc de Triomphe, padre de hijos compitiendo en 1.60 m, como Qlassic Bois Margot, medallista con el equipo de Francia. PS Cómplice es una potranca con buena expresión, equilibrio y condiciones naturales.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Conthargos</strong><small>por Converter I</small></div>
+        <div><span class="lbl">Madre</span><strong>PS Tomasa</strong><small>(abuelo materno: Adagio de Talma)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-edwina" aria-labelledby="d-edwina-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Edwina">
+        <li><img src="img/edwina.jpg" width="598" height="854" alt="PS Edwina, potranca alazana" loading="lazy"></li>
+        <li><img src="img/edwina-2.jpg" width="933" height="933" alt="PS Edwina, de perfil junto a su madre" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 4</p>
+      <h3 id="d-edwina-h"><span>PS</span> Edwina</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>Destete</dd></div>
+      </dl>
+      <p>Hija de Emerald van’t Ruytershof, uno de los padrillos más destacados del salto internacional, con carrera deportiva al máximo nivel, ganador de pruebas CSI5* y con producción consolidada de caballos compitiendo en 1.50 m y 1.60 m.</p>
+      <p>Por línea materna, su madre Diana (Diarado) compitió en Gran Premio en Argentina y aporta la sangre de Diarado, productor de caballos de alto nivel internacional, sumando la influencia de Diamant de Semilly, campeón del mundo por equipos y uno de los reproductores más importantes de la cría moderna.</p>
+      <p>Un pedigree que combina líneas con antecedentes en el máximo nivel del deporte, con potencia, técnica y base genética consolidada para el salto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Emerald van’t Ruytershof</strong></div>
+        <div><span class="lbl">Madre</span><strong>Diana</strong><small>(abuelo materno: Diarado)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-chamame" aria-labelledby="d-chamame-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media"><img src="img/chamame.jpg" width="598" height="854" alt="PS Chamamé, potranca alazana con lista blanca" loading="lazy"></div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 6</p>
+      <h3 id="d-chamame-h"><span>PS</span> Chamamé</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>Destete</dd></div>
+      </dl>
+      <p>Hija de Chacothage Blue PS, línea directa de Chacco Blue, líder del ranking WBFSH durante varios años y productor de numerosos caballos compitiendo en pruebas de 1.50 m y 1.60 m y en campeonatos internacionales.</p>
+      <p>Por línea materna, su madre Corvet Choli (Henry Jota Challenger) es una yegua que saltó Grandes Premios en Argentina, con gran facilidad y habilidad para el salto.</p>
+      <p>PS Chamamé es hermana materna de PS Cumbita, yegua finalista de la Serie I 2025 bajo la monta de Tomás Pazos.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Chacothage Blue PS</strong><small>por Chacco Blue</small></div>
+        <div><span class="lbl">Madre</span><strong>Corvet Choli</strong><small>(abuelo materno: Henry Jota Challenger)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-chacarera" aria-labelledby="d-chacarera-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Chacarera">
+        <li><img src="img/chacarera.jpg" width="598" height="854" alt="PS Chacarera, potranca castaña" loading="lazy"></li>
+        <li><img src="img/chacarera-2.jpg" class="wide" width="1600" height="1069" alt="PS Chacarera, de perfil frente a las pesebreras" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 7</p>
+      <h3 id="d-chacarera-h"><span>PS</span> Chacarera</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>2 años</dd></div>
+        <div><dt>Alzada</dt><dd>1.61 m</dd></div>
+      </dl>
+      <p>Hija de Conte Bellini, línea de Cornet Obolensky, uno de los padrillos más influyentes en el salto moderno, reconocido por transmitir técnica, reflejos y gran capacidad atlética.</p>
+      <p>Por línea materna, su madre Corvet Choli (Henry Jota Challenger) es una yegua que saltó Grandes Premios en Argentina, con gran facilidad y habilidad para el salto.</p>
+      <p>PS Chacarera es hermana materna de PS Cumbita, yegua finalista de la Serie I 2025 bajo la monta de Tomás Pazos. Con pocas entradas a la manga, ya demuestra facilidad y limpieza en el salto, al igual que su madre.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Conte Bellini</strong><small>por Cornet Obolensky</small></div>
+        <div><span class="lbl">Madre</span><strong>Corvet Choli</strong><small>(abuelo materno: Henry Jota Challenger)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" id="d-chania" aria-labelledby="d-chania-h">
+  <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
+  <div class="ficha__grid">
+    <div class="ficha__media dcar">
+      <ul class="dcar__track" tabindex="0" aria-label="Fotos de PS Chania">
+        <li><img src="img/chania.jpg" width="598" height="854" alt="PS Chania, potranca bayo claro" loading="lazy"></li>
+        <li><img src="img/chania-2.jpg" class="wide" width="1600" height="1069" alt="PS Chania, de perfil frente a las pesebreras" loading="lazy"></li>
+      </ul>
+      <div class="dcar__ctl"><button type="button" class="album__btn dcar__prev" aria-label="Foto anterior">&larr;</button><span class="album__count dcar__count" aria-live="polite">1 / 2</span><button type="button" class="album__btn dcar__next" aria-label="Foto siguiente">&rarr;</button></div>
+    </div>
+    <div class="ficha__body">
+      <p class="eyebrow">Selección 2026 · Lote 8</p>
+      <h3 id="d-chania-h"><span>PS</span> Chania</h3>
+      <dl class="meta">
+        <div><dt>Sexo</dt><dd>Hembra</dd></div>
+        <div><dt>Edad</dt><dd>2 años</dd></div>
+        <div><dt>Alzada</dt><dd>1.66 m</dd></div>
+      </dl>
+      <p>Hija de Chacoon Blue, uno de los hijos más destacados de Chacco Blue, que transmite potencia, calidad y una gran proyección deportiva.</p>
+      <p>Por línea materna, su madre CT Chanel (Henry Jota Challenger) suma técnica, equilibrio y la influencia de Libero II, reconocido por producir caballos de alto nivel internacional.</p>
+      <p>PS Chania es hermana materna de PS Chanelis, finalista de la Serie I 2025 bajo la monta de Juan Pons y Rodrigo Vaira. Con pocos ingresos a la manga, ya evidencia muy buenas condiciones: yegua de gran físico, liviana, con amplios movimientos, gran técnica de manos y buen scope en el salto.</p>
+      <div class="parents">
+        <div><span class="lbl">Padre</span><strong>Chacoon Blue</strong><small>por Chacco Blue</small></div>
+        <div><span class="lbl">Madre</span><strong>CT Chanel</strong><small>(abuelo materno: Henry Jota Challenger)</small></div>
+      </div>
+    </div>
+  </div>
+</dialog>
 <dialog class="ficha ofr" id="d-oferta" aria-labelledby="d-oferta-h">
   <button type="button" class="ficha__close" data-close aria-label="Cerrar">Cerrar</button>
   <div class="ofr__body">
