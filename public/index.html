@@ -476,6 +476,7 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .unite p { margin: 0; font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
 .unite .btn--solid { background: var(--green-900); color: #fff; border-color: var(--green-900); }
 .unite .btn--solid:hover { background: var(--green-800); }
+.album__track video { display: block; height: 100%; width: 100%; object-fit: cover; background: #000; }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -798,6 +799,28 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   <div class="wrap">
     <p class="eyebrow">Pilar</p>
     <h2>Centro de entrenamiento <em>en Pilar</em></h2>
+  </div>
+  <div class="wrap album" id="pilar-album">
+    <div class="album__bar">
+      <h3>La quinta</h3>
+      <div class="album__ctl">
+        <span class="album__count" id="pilar-count" aria-live="polite">1 / 8</span>
+        <button type="button" class="album__btn" id="pilar-prev" aria-label="Anterior">&larr;</button>
+        <button type="button" class="album__btn" id="pilar-next" aria-label="Siguiente">&rarr;</button>
+      </div>
+    </div>
+    <ul class="album__track" id="pilar-track" tabindex="0" aria-label="Fotos y videos del centro de entrenamiento en Pilar">
+        <li style="aspect-ratio:1200 / 1600"><img src="img/pilar/p4.jpg" width="1200" height="1600" alt="Pasillo de boxes con frentes de madera y hierro, bajo un techo de rollizos" loading="lazy"></li>
+        <li class="vli" style="aspect-ratio:720 / 1280"><video src="vid/pilar2.mp4" poster="img/pilar/v2.jpg" width="720" height="1280" controls muted loop playsinline preload="none" aria-label="Video: recorrido por la pista de arena y el camino de ladrillo"></video></li>
+        <li style="aspect-ratio:1200 / 1600"><img src="img/pilar/p2.jpg" width="1200" height="1600" alt="Camino entre el césped, junto a la pista de arena y los galpones de madera" loading="lazy"></li>
+        <li style="aspect-ratio:1200 / 1600"><img src="img/pilar/p1.jpg" width="1200" height="1600" alt="Boxes con puertas de madera y frentes de hierro" loading="lazy"></li>
+        <li class="vli" style="aspect-ratio:464 / 832"><video src="vid/pilar1.mp4" poster="img/pilar/v1.jpg" width="464" height="832" controls muted loop playsinline preload="none" aria-label="Video: la pista de arena"></video></li>
+        <li style="aspect-ratio:1280 / 960"><img src="img/pilar/p3.jpg" width="1280" height="960" alt="Living de la casa, con ventanales al jardín" loading="lazy"></li>
+        <li class="vli" style="aspect-ratio:720 / 1280"><video src="vid/pilar3.mp4" poster="img/pilar/v3.jpg" width="720" height="1280" controls muted loop playsinline preload="none" aria-label="Video: recorrido por el campo y los potreros"></video></li>
+        <li style="aspect-ratio:1200 / 1600"><img src="img/pilar/p5.jpg" width="1200" height="1600" alt="Sauce llorón junto al galpón y la pista" loading="lazy"></li>
+    </ul>
+  </div>
+  <div class="wrap">
     <p class="more-link"><a class="btn btn--solid" href="#contacto">Contacto</a></p>
   </div>
 </section>
@@ -1275,6 +1298,26 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
   (function () {
     var tr = document.getElementById('album-track'); if (!tr) return;
     var prev = document.getElementById('album-prev'), next = document.getElementById('album-next'), cnt = document.getElementById('album-count');
+    var items = tr.children;
+    function idx() { var x = tr.scrollLeft + 4, k = 0; for (var i = 0; i < items.length; i++) { if (items[i].offsetLeft - tr.offsetLeft <= x) k = i; } return k; }
+    function upd() {
+      var atEnd = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+      var k = atEnd ? items.length - 1 : idx();
+      cnt.textContent = (k + 1) + ' / ' + items.length;
+      prev.disabled = tr.scrollLeft <= 4; next.disabled = atEnd;
+    }
+    function go(d) { var k = Math.max(0, Math.min(items.length - 1, idx() + d)); tr.scrollTo({ left: items[k].offsetLeft - tr.offsetLeft, behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    tr.addEventListener('scroll', upd, { passive: true });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    window.addEventListener('resize', upd); upd();
+  })();
+
+  /* album pilar */
+  (function () {
+    var tr = document.getElementById('pilar-track'); if (!tr) return;
+    var prev = document.getElementById('pilar-prev'), next = document.getElementById('pilar-next'), cnt = document.getElementById('pilar-count');
     var items = tr.children;
     function idx() { var x = tr.scrollLeft + 4, k = 0; for (var i = 0; i < items.length; i++) { if (items[i].offsetLeft - tr.offsetLeft <= x) k = i; } return k; }
     function upd() {
