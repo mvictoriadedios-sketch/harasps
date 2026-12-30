@@ -467,6 +467,15 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
 .tgrid--dev .tcard h4, .tgrid--dev .tcard h4 span { color: #fff; }
 .tgrid--dev .tcard h4 span { color: var(--sage); }
 .band__q { font-size: clamp(2.1rem, 4.6vw, 4.2rem); max-width: 11ch; }
+.equipo { background: var(--paper); }
+.marcas { list-style: none; margin: 2.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 4rem; }
+.marcas a { display: block; opacity: .92; transition: opacity .3s, transform .4s var(--ease); }
+.marcas a:hover { opacity: 1; transform: translateY(-2px); }
+.marcas img { height: clamp(34px, 5vw, 52px); width: auto; max-width: 100%; }
+.unite { margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.unite p { margin: 0; font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
+.unite .btn--solid { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+.unite .btn--solid:hover { background: var(--green-800); }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -768,6 +777,28 @@ dialog.ficha[open] { animation: dlg .45s var(--ease); }
         <li style="aspect-ratio:960 / 641"><img src="img/tr9.jpg" width="960" height="641" alt="Caballo castaño saltando un obstáculo en un campo con árboles" loading="lazy"></li>
         <li style="aspect-ratio:1066 / 1600"><img src="img/alumnos.jpg" width="1066" height="1600" alt="Una alumna a caballo recibe indicaciones de Tomás en la pista cubierta" loading="lazy"></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec equipo" id="acompanan">
+  <div class="wrap">
+    <p class="eyebrow">Team PS</p>
+    <h2>Quienes nos <em>acompañan</em></h2>
+    <ul class="marcas">
+      <li><a href="https://covidex.com.ar/" target="_blank" rel="noopener noreferrer" aria-label="Covidex"><img src="img/covidex.png" width="530" height="103" alt="Covidex" loading="lazy"></a></li>
+    </ul>
+    <div class="unite">
+      <p>¿Querés acompañar a Haras PS?</p>
+      <a class="btn btn--solid" href="https://wa.me/5491139446942?text=Hola%2C%20quiero%20ser%20parte%20del%20Team%20PS." target="_blank" rel="noopener">Quiero ser parte del Team PS</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec on-green" id="pilar">
+  <div class="wrap">
+    <p class="eyebrow">Pilar</p>
+    <h2>Centro de entrenamiento <em>en Pilar</em></h2>
+    <p class="more-link"><a class="btn btn--solid" href="#contacto">Contacto</a></p>
   </div>
 </section>
 
